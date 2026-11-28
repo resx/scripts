@@ -1150,3 +1150,212 @@ body.dark-layout #left-slide-panel,
         justify-content: flex-end !important;
     }
 }
+
+/* ==========================================================================
+   NodeSeek × Persona 5 - V5.1 移动端顶栏对齐 & /setting 设置页专项修复补丁
+   ========================================================================== */
+
+/* --- 1. 全端通用补齐：所有尺寸头像统一 P5 红黑切角相框 + 限制异常巨大齿轮 SVG --- */
+.avatar img,
+img.avatar,
+.avatar-normal,
+.avatar-large,
+.avatar-small,
+img[class*="avatar"],
+img[src*="/avatar/"] {
+    border-radius: 2px !important;
+    border: 2px solid var(--ns-ink-frame) !important;
+    box-shadow: 3px 3px 0px var(--main-color) !important;
+    box-sizing: border-box !important;
+}
+
+/* 锁死设置页与个人卡里的齿轮/装饰 SVG 尺寸，防止膨胀遮挡头像 */
+.nsk-panel svg,
+.glass-card svg,
+.user-card svg,
+#nsk-body svg:not(.CodeMirror svg) {
+    max-width: 22px !important;
+    max-height: 22px !important;
+}
+
+/* 若头像是带齿轮遮罩的上传触发层，将其缩小移至右下角角标位置 */
+a[href*="/setting"] svg,
+.avatar-wrapper svg,
+.user-info svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* --- 2. 设置页 (/setting) 侧边菜单改造：消除灰底与原谅绿激活字 --- */
+div[class*="setting"] ul,
+div[class*="setting"] .menu,
+div[class*="setting"] .nav,
+#nsk-body ul.menu,
+#nsk-body .setting-nav,
+#nsk-body-left > div > ul {
+    background: var(--bg-sub-color) !important;
+    border: 2px solid var(--tabs-border) !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+}
+
+div[class*="setting"] li a,
+#nsk-body ul.menu li a,
+#nsk-body .setting-nav a {
+    color: var(--text-color) !important;
+    font-weight: 700 !important;
+    border-radius: 0 !important;
+}
+
+/* 接管「论坛扩展」等当前激活项的原生绿字 -> P5 猩红斜切高亮块 */
+div[class*="setting"] li.active a,
+div[class*="setting"] li a.active,
+div[class*="setting"] li a.selected,
+div[class*="setting"] a.router-link-active,
+#nsk-body a.router-link-exact-active {
+    background: var(--main-color) !important;
+    color: #ffffff !important;
+    padding: 4px 10px !important;
+    display: inline-block !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+}
+
+/* --- 3. 移动端窄屏深度修复 (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    /* 3.1 顶栏单行严格水平居中对齐，杜绝 Logo 换行与双搜索图标 */
+    header,
+    #nsk-head {
+        height: 48px !important;
+        min-height: 48px !important;
+        padding: 0 6px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    #nsk-head > .nsk-container,
+    #nsk-head > div {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        height: 48px !important;
+    }
+
+    /* 接管左上角原谅绿汉堡菜单按钮 -> P5 怪盗红方块 */
+    #nsk-head button,
+    #nsk-head .menu-btn,
+    #nsk-head .mobile-menu-btn,
+    #nsk-head > div > div:first-child {
+        background: transparent !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 36px !important;
+    }
+
+    /* 若汉堡按钮自身带绿底类，强制转为红黑斜切 */
+    #nsk-head [style*="background"],
+    #nsk-head .btn-menu,
+    #nsk-head .hamburger {
+        background: var(--main-color) !important;
+        color: #ffffff !important;
+        border: 1.5px solid var(--ns-ink-frame) !important;
+    }
+
+    /* 强制 Logo 图标与 NodeSeek 文字同行不折行 */
+    .site-title,
+    #nsk-head a.site-title,
+    #nsk-head a[href="/"] {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        white-space: nowrap !important;
+        gap: 5px !important;
+        height: 48px !important;
+        line-height: 1 !important;
+        margin: 0 4px !important;
+        overflow: visible !important;
+    }
+
+    .site-title .title-text,
+    #nsk-head a[href="/"] span {
+        font-size: 1.05rem !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        display: inline-block !important;
+        transform: skewX(-8deg) !important;
+        margin: 0 !important;
+    }
+
+    /* 隐藏移动端多余的桌面版长条搜索框（保留顶栏原生放大镜按钮），彻底腾出顶栏空间 */
+    #nsk-head .search-box {
+        display: none !important;
+    }
+
+    /* 统一顶栏右侧所有图标按钮（通知铃铛、搜索、月亮/太阳、发帖+号）高度与垂直对齐 */
+    #nsk-head a,
+    #nsk-head span,
+    .color-theme-switcher {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        vertical-align: middle !important;
+    }
+
+    .color-theme-switcher {
+        height: 34px !important;
+        width: 34px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3.2 修复设置页 (/setting) 侧边灰色菜单遮挡右侧文本框：改为上下纵向流式堆叠 */
+    .user-setting-panel,
+    .setting-panel,
+    #nsk-body .nsk-panel {
+        position: relative !important;
+        overflow-x: hidden !important;
+    }
+
+    /* 让设置页的左右分栏容器在手机端自动转为上下排列，不再浮层遮挡输入框 */
+    #nsk-body-left > div[class*="setting"],
+    #nsk-body > div[class*="setting"],
+    .setting-container,
+    .setting-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    /* 设置页子导航在手机端转为顶部横向可滑动标签栏，不占左侧宽度 */
+    .setting-nav,
+    .user-setting-panel ul,
+    #nsk-body div[style*=" grey"],
+    #nsk-body div[class*="menu"] {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        padding: 8px !important;
+        margin-bottom: 10px !important;
+        box-sizing: border-box !important;
+        background: var(--bg-sub-color) !important;
+        border: 2px solid var(--tabs-border) !important;
+    }
+
+    /* 设置页右侧表单与自定义 CSS 输入框占满 100% 宽度 */
+    .user-setting-panel textarea,
+    #nsk-body textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        margin-top: 6px !important;
+    }
+}
+
