@@ -1,11 +1,11 @@
 /* ==========================================================================
-   NodeSeek × Persona 5 Theme V4.0 (全界面死角清扫 & 字体色彩校准版)
-   修复侧边栏红字 | 接管 .search-overlay 搜索弹窗 | 修复 .sorter 与 .nsk-pager
+   NodeSeek × Persona 5 Theme V5.0 (Desktop + Mobile 全端完整终极版)
+   日夜双模式护眼 | 原生变量接管 | 搜索弹窗/侧滑抽屉/移动导航条全覆盖
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap");
 
-/* --- 1. 双模式核心变量（修正全局 --link-color 防止侧边栏满屏红字） --- */
+/* --- 1. 双模式核心调色盘 --- */
 :root,
 body.light-layout {
     --main-color: #c91f27;
@@ -65,7 +65,7 @@ body.dark-layout {
     --ns-shadow-red: 5px 5px 0px #e60012;
 }
 
-/* --- 2. 全局背景与清晰字体渲染 --- */
+/* --- 2. 全局背景与基础字体 --- */
 body.light-layout,
 body.light-layout.bg1,
 body.light-layout.bg2,
@@ -88,7 +88,7 @@ body::after {
     display: none !important;
 }
 
-/* --- 3. 顶栏、Logo Beta 角标与搜索框 --- */
+/* --- 3. 桌面顶栏与导航菜单 --- */
 header,
 #nsk-head {
     background: var(--bg-main-color) !important;
@@ -109,7 +109,6 @@ header,
     text-shadow: 2px 2px 0px var(--main-color);
 }
 
-/* 修复日间模式 Logo 右上角 beta 字样看不清 */
 .site-title sup,
 .site-title small,
 .site-title span:not(.title-text) {
@@ -167,7 +166,7 @@ header,
     z-index: 25 !important;
 }
 
-/* --- 4. 通用面板、左侧分类栏、右侧个人卡与快捷功能区（修复红字与黄底） --- */
+/* --- 4. 面板容器、左侧分类、右侧用户信息与快捷区 --- */
 #nsk-body {
     background: transparent !important;
     border: none !important;
@@ -215,7 +214,6 @@ header,
     box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
 }
 
-/* 右侧边栏：清除日间模式 zecter 统计区残留浅黄底色，恢复清晰黑白字 + 底部留白 */
 #nsk-right-panel-container .nsk-panel {
     border-right: 5px solid var(--main-color) !important;
     margin-bottom: 14px !important;
@@ -230,7 +228,6 @@ header,
     background-color: transparent !important;
 }
 
-/* 右侧栏个人名字、等级鸡腿数值、快捷功能区链接：统一清晰正文色 + 红色图标点缀 */
 #nsk-right-panel-container a {
     color: var(--text-color) !important;
     font-weight: 600 !important;
@@ -260,7 +257,6 @@ header,
     color: #ffffff !important;
 }
 
-/* 蓝框3修复：快捷功能区菜单项清晰排版与悬停拔刀高亮 */
 #nsk-right-panel-container ul li a,
 #nsk-right-panel-container .category-list a {
     display: flex !important;
@@ -282,7 +278,7 @@ header,
     transform: skewX(-6deg) translateX(4px) !important;
 }
 
-/* --- 5. 高优先级锁死「+ 发帖」按钮（彻底解决深色模式变回绿色） --- */
+/* --- 5. 全局按钮与「+ 发帖」高优先级覆盖 --- */
 :root body .btn,
 :root body .button-3,
 :root body .btn.new-discussion,
@@ -330,7 +326,7 @@ header,
     color: #141212 !important;
 }
 
-/* --- 6. 蓝框1 & 蓝框2 修复：列表顶栏排序器 (.sorter) 与分页器 (.nsk-pager) --- */
+/* --- 6. 排序切换器 (.sorter) 与分页器 (.nsk-pager) --- */
 .post-list-controler {
     display: flex !important;
     align-items: center !important;
@@ -343,7 +339,6 @@ header,
     overflow: visible !important;
 }
 
-/* 蓝框1：左上角「新评论 | 新帖子」切换按钮 */
 .post-list-controler .sorter {
     display: inline-flex !important;
     align-items: center !important;
@@ -374,7 +369,6 @@ header,
     color: var(--main-color) !important;
 }
 
-/* 当前激活态 a.selected -> 怪盗猩红底 + 纯白字 + 硬黑阴影 */
 :root body .post-list-controler .sorter a.selected,
 :root body .post-list-controler .sorter a.active {
     background: var(--main-color) !important;
@@ -383,7 +377,6 @@ header,
     box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
 }
 
-/* 蓝框2：右上角与底部分页器 <.pager-prev .pager-pos .pager-cur .pager-next> */
 .nsk-pager {
     display: inline-flex !important;
     align-items: center !important;
@@ -430,7 +423,6 @@ header,
     transform: skewX(-8deg) translateY(-1px);
 }
 
-/* 当前页码 .pager-cur 醒目猩红高亮 */
 :root body .nsk-pager .pager-cur,
 :root body .nsk-pager .pager-pos.pager-cur,
 :root body .nsk-pager a.active {
@@ -441,7 +433,7 @@ header,
     transform: skewX(-8deg) !important;
 }
 
-/* --- 7. 图2完整修复：搜索弹窗 (.search-overlay) P5 战术检索台改造 --- */
+/* --- 7. 搜索弹窗 (.search-overlay) --- */
 .search-overlay {
     background: rgba(10, 9, 12, 0.72) !important;
     backdrop-filter: blur(3px) !important;
@@ -456,7 +448,6 @@ header,
     color: var(--text-color) !important;
 }
 
-/* 搜索弹窗顶部 Tab：帖子 | 用户 | 谷歌（替换绿色下划线） */
 .search-overlay .glass-tabs {
     background: transparent !important;
     border-bottom: 2px solid var(--tabs-border) !important;
@@ -477,7 +468,6 @@ header,
     border-bottom-color: var(--main-color) !important;
 }
 
-/* 搜索弹窗分类筛选栏：全部 | 日常 | 技术...（替换绿底与纯白胶囊） */
 .search-overlay .sub-nav a,
 .search-overlay .sub-nav span,
 .search-overlay .sub-nav button,
@@ -501,13 +491,11 @@ header,
     box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
 }
 
-/* 搜索弹窗输入框与右侧绿色「Q 搜索」按钮 */
 .search-overlay input {
     background: var(--ns-code-bg) !important;
     color: var(--text-color) !important;
     border: 2px solid var(--tabs-border) !important;
     border-radius: 0 !important;
-    box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.08) !important;
 }
 
 .search-overlay input:focus {
@@ -529,12 +517,6 @@ header,
     box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
 }
 
-.search-overlay button:hover {
-    background: var(--sub-color) !important;
-    color: #141212 !important;
-}
-
-/* 搜索历史胶囊：替换刺眼纯白圆角底与绿色小标 */
 .search-overlay .search-history a,
 .search-overlay .search-history .history-item,
 .search-overlay .search-history > div > div,
@@ -547,7 +529,6 @@ header,
     font-weight: 600 !important;
 }
 
-/* 搜索历史内部的 [Dev] [全部] 小徽标 -> P5黑金铭牌 */
 .search-overlay .search-history span span,
 .search-overlay .search-history a span:last-child,
 .search-overlay .search-history .tag,
@@ -601,12 +582,15 @@ header,
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.14s ease, background-color 0.14s ease !important;
 }
 
-#nsk-body-left > ul.post-list > .post-list-item:hover {
-    background: var(--ns-card-hover) !important;
-    border-color: var(--main-color) !important;
-    border-left: 8px solid var(--main-color) !important;
-    box-shadow: var(--ns-shadow-red) !important;
-    transform: translate(-3px, -2px) !important;
+/* 仅在支持鼠标悬停的桌面设备上触发斜移，避免触屏粘滞 */
+@media (hover: hover) {
+    #nsk-body-left > ul.post-list > .post-list-item:hover {
+        background: var(--ns-card-hover) !important;
+        border-color: var(--main-color) !important;
+        border-left: 8px solid var(--main-color) !important;
+        box-shadow: var(--ns-shadow-red) !important;
+        transform: translate(-3px, -2px) !important;
+    }
 }
 
 .post-title a {
@@ -661,7 +645,7 @@ header,
     box-shadow: 2px 2px 0px var(--ns-ink-frame);
 }
 
-/* --- 9. 塔罗黑金铭牌（只读 / 楼主 / 博主）与星芒切角楼层号 (#0, #1...) --- */
+/* --- 9. 塔罗黑金铭牌与星芒楼层号 --- */
 .nsk-badge,
 .role-tag,
 .nsk-content-meta-info .nsk-badge {
@@ -729,7 +713,6 @@ a.floor-link,
     color: var(--ns-tarot-gold);
 }
 
-/* 用户悬浮小名片 (.hover-user-card) 按钮修复 */
 .hover-user-card,
 .user-card {
     border: 2px solid var(--main-color) !important;
@@ -748,7 +731,7 @@ a.floor-link,
     box-shadow: 3px 3px 0px var(--main-color) !important;
 }
 
-/* --- 10. 帖子详情页正文（仅正文超链接标红）与代码块 --- */
+/* --- 10. 帖子详情页正文与代码块 --- */
 .nsk-post {
     background: var(--bg-main-color) !important;
     border: 2px solid var(--tabs-border) !important;
@@ -819,12 +802,6 @@ img.avatar,
     transition: transform 0.16s ease, box-shadow 0.16s ease !important;
 }
 
-.avatar img:hover,
-img.avatar:hover {
-    transform: rotate(-4deg) scale(1.06);
-    box-shadow: 4px 4px 0px var(--ns-tarot-gold) !important;
-}
-
 .user-setting-panel,
 .setting-panel {
     background: var(--bg-main-color) !important;
@@ -839,12 +816,7 @@ footer {
     color: var(--fade-color) !important;
 }
 
-/* ==========================================================================
-   NodeSeek × Persona 5 - 移动端专属组件与响应式适配层 (Mobile & Touch Patch)
-   覆盖: ul.mobile-nav | #left-slide-panel | 窄屏 #nsk-head | 触屏防溢出
-   ========================================================================== */
-
-/* --- M1. 移动端专属横向导航栏 (ul.mobile-nav) & 左侧滑出抽屉 (#left-slide-panel) --- */
+/* --- 11. 移动端专属组件 (ul.mobile-nav / #left-slide-panel) 与窄屏自适应 --- */
 .mobile-nav,
 body.light-layout .mobile-nav,
 body.dark-layout .mobile-nav {
@@ -876,7 +848,6 @@ body.dark-layout .mobile-nav {
     font-size: 0.88rem !important;
     color: var(--text-color) !important;
     border-radius: 0 !important;
-    transition: background-color 0.14s ease, color 0.14s ease !important;
 }
 
 .mobile-nav li.active a,
@@ -889,7 +860,6 @@ body.dark-layout .mobile-nav {
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
 }
 
-/* 移动端左上角汉堡按钮呼出的侧滑抽屉 (#left-slide-panel) */
 #left-slide-panel,
 body.light-layout #left-slide-panel,
 body.dark-layout #left-slide-panel,
@@ -949,14 +919,12 @@ body.dark-layout #left-slide-panel,
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
 }
 
-/* --- M2. 手机与小平板响应式布局重构 (<= 768px) --- */
 @media screen and (max-width: 768px) {
-    /* 锁死横向溢出，消除手机左右晃动留白 */
     html,
     body {
         overflow-x: hidden !important;
         max-width: 100vw !important;
-        background-attachment: scroll !important; /* 修复 iOS Safari fixed 背景掉帧与放大异常 */
+        background-attachment: scroll !important;
     }
 
     .nsk-container,
@@ -972,7 +940,6 @@ body.dark-layout #left-slide-panel,
         box-sizing: border-box !important;
     }
 
-    /* 顶栏释放桌面端固定搜索框宽度，彻底防止手机顶栏图标挤出屏幕 */
     header,
     #nsk-head {
         padding: 0 8px !important;
@@ -1005,7 +972,6 @@ body.dark-layout #left-slide-panel,
         padding: 4px !important;
     }
 
-    /* 排序与顶部分页栏：自动折行对齐，防止「新评论」与页码互相挤压 */
     .post-list-controler {
         flex-wrap: wrap !important;
         gap: 8px !important;
@@ -1037,7 +1003,6 @@ body.dark-layout #left-slide-panel,
         box-shadow: 1.5px 1.5px 0px var(--ns-ink-frame) !important;
     }
 
-    /* 置顶预告信栏紧凑化 */
     .topic-carousel-wrapper {
         border-left-width: 6px !important;
         margin-bottom: 8px !important;
@@ -1045,7 +1010,6 @@ body.dark-layout #left-slide-panel,
         box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
     }
 
-    /* 手机帖子列表卡片：收敛硬阴影与内边距，把空间留给标题文字 */
     #nsk-body-left > ul.post-list > .post-list-item {
         padding: 10px 11px !important;
         margin-bottom: 8px !important;
@@ -1054,10 +1018,7 @@ body.dark-layout #left-slide-panel,
         box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
     }
 
-    /* 触屏点击高亮反馈，不发生左移越界 */
-    #nsk-body-left > ul.post-list > .post-list-item:hover,
     #nsk-body-left > ul.post-list > .post-list-item:active {
-        transform: none !important;
         border-left: 6px solid var(--main-color) !important;
         box-shadow: 2px 2px 0px var(--main-color) !important;
     }
@@ -1088,7 +1049,6 @@ body.dark-layout #left-slide-panel,
         box-shadow: 2px 2px 0px var(--main-color) !important;
     }
 
-    /* 帖子详情内页、代码块横向滚动保护、楼层徽章防撑破 */
     .nsk-post,
     .comment-container {
         padding: 10px 11px !important;
@@ -1125,10 +1085,6 @@ body.dark-layout #left-slide-panel,
         box-shadow: 2px 2px 0px var(--main-color) !important;
     }
 
-    .floor-link:hover {
-        transform: skewX(-8deg) scale(1.05) !important;
-    }
-
     .nsk-badge,
     .role-tag {
         font-size: 0.68rem !important;
@@ -1137,7 +1093,6 @@ body.dark-layout #left-slide-panel,
         transform: skewX(-8deg);
     }
 
-    /* 搜索弹窗 (.search-overlay) 与悬浮名片 (.hover-user-card) 手机防裁切 */
     .search-overlay .glass-card {
         width: 94vw !important;
         max-width: 94vw !important;
@@ -1147,7 +1102,6 @@ body.dark-layout #left-slide-panel,
         box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
     }
 
-    /* 输入框 16px 防 iOS Safari 点击时强制放大页面视口 */
     .search-overlay input,
     .user-setting-panel input,
     .user-setting-panel textarea,
@@ -1169,7 +1123,6 @@ body.dark-layout #left-slide-panel,
         box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
     }
 
-    /* 移动端发帖悬浮球 / 底部快捷按钮适配 */
     .mobile-fab,
     .fab-btn,
     .back-to-top {
@@ -1181,15 +1134,10 @@ body.dark-layout #left-slide-panel,
     }
 }
 
-/* --- M3. 小屏手机超紧凑微调 (<= 420px，如 iPhone 标准版) --- */
 @media screen and (max-width: 420px) {
     #nsk-head .search-box {
         max-width: 92px !important;
         margin-right: 4px !important;
-    }
-
-    .post-list-controler {
-        justify-content: center !important;
     }
 
     .post-list-controler .sorter {
@@ -1202,4 +1150,3 @@ body.dark-layout #left-slide-panel,
         justify-content: flex-end !important;
     }
 }
-
