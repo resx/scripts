@@ -1,24 +1,23 @@
 /* ==========================================================================
-   NodeSeek × Persona 5 "Phantom Thieves Calling Card" V2.0
-   中英文混排基线对齐优化 | 楼层号星芒切角牌 | 用户等级塔罗黑金徽章
+   NodeSeek × Persona 5 Theme V4.0 (全界面死角清扫 & 字体色彩校准版)
+   修复侧边栏红字 | 接管 .search-overlay 搜索弹窗 | 修复 .sorter 与 .nsk-pager
    ========================================================================== */
 
-/* 引入高度协调的现代几何冲击字体栈：
-   Oswald (硬朗大标题/楼层数字) + Chakra Petch (P5战术斜切英文) + Noto Sans SC (完整简中粗黑) + JetBrains Mono (时间/代码) */
-@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Oswald:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap");
 
-/* --- 1. 双模式核心调色盘 --- */
+/* --- 1. 双模式核心变量（修正全局 --link-color 防止侧边栏满屏红字） --- */
 :root,
 body.light-layout {
-    /* 日间护眼模式：旧侦探牛皮档案纸（约85%明度，柔和无眩光） */
     --main-color: #c91f27;
     --sub-color: #d49b17;
+    --dark-color: #1c1918;
     --text-color: #1c1918;
-    --link-color: #b01920;
-    --link-hover-color: #df242d;
-    --fade-color: #6b645c;
+    --link-color: #1c1918;
+    --link-hover-color: #c91f27;
+    --fade-color: #665f57;
+    --gray-color: #787067;
     --bg-main-color: #e4dfd5;
-    --bg-sub-color: #d9d3c7;
+    --bg-sub-color: #d8d2c5;
     --glass-color: #dcd5c7;
     --tabs-border: #1c1918;
 
@@ -28,45 +27,45 @@ body.light-layout {
     --ns-pin-bg: #dcd4c6;
     --ns-code-bg: #d8d1c4;
     --ns-ink-frame: #1c1918;
-    --ns-tarot-bg: #221e1d;
-    --ns-tarot-gold: #eeb422;
+    --ns-tarot-bg: #1f1b1a;
+    --ns-tarot-gold: #f0b429;
+    --ns-article-link: #b01920;
     --ns-shadow-hard: 4px 4px 0px #1c1918;
     --ns-shadow-red: 5px 5px 0px #c91f27;
-    --ns-badge-text: #f5f2eb;
 
-    /* 字体分工变量：彻底解决中英文大小不一与缺字断层 */
-    --ns-font-sans: "Chakra Petch", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    --ns-font-display: "Oswald", "Chakra Petch", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --ns-font-mono: "JetBrains Mono", Consolas, "Noto Sans SC", monospace;
+    --ns-font-ui: "Barlow Condensed", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --ns-font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --ns-font-mono: "JetBrains Mono", Consolas, "PingFang SC", "Microsoft YaHei", monospace;
 }
 
 body.dark-layout {
-    /* 夜间模式：印象空间 Mementos 深渊墨黑 + 怪盗猩红 */
     --main-color: #e60012;
     --sub-color: #f5b700;
+    --dark-color: #e6e2dc;
     --text-color: #e6e2dc;
-    --link-color: #ff3b47;
+    --link-color: #e6e2dc;
     --link-hover-color: #f5b700;
-    --fade-color: #948e86;
+    --fade-color: #9c958d;
+    --gray-color: #8a837c;
     --bg-main-color: #18171a;
-    --bg-sub-color: #100f12;
-    --glass-color: #1d1b20;
-    --tabs-border: #454148;
+    --bg-sub-color: #222026;
+    --glass-color: #1e1c21;
+    --tabs-border: #4a454e;
 
     --ns-page-bg: #0c0b0e;
-    --ns-dot-tint: rgba(230, 0, 18, 0.15);
-    --ns-card-hover: #222026;
+    --ns-dot-tint: rgba(230, 0, 18, 0.16);
+    --ns-card-hover: #242229;
     --ns-pin-bg: #241619;
     --ns-code-bg: #121115;
     --ns-ink-frame: #000000;
-    --ns-tarot-bg: #0d0c0f;
+    --ns-tarot-bg: #0b0a0d;
     --ns-tarot-gold: #ffd000;
+    --ns-article-link: #ff525d;
     --ns-shadow-hard: 4px 4px 0px #000000;
     --ns-shadow-red: 5px 5px 0px #e60012;
-    --ns-badge-text: #ffffff;
 }
 
-/* --- 2. 全局漫画半调网点背景与和谐混排字体 --- */
+/* --- 2. 全局背景与清晰字体渲染 --- */
 body.light-layout,
 body.light-layout.bg1,
 body.light-layout.bg2,
@@ -80,10 +79,8 @@ body.dark-layout.bg3 {
     background-size: 14px 14px !important;
     background-attachment: fixed !important;
     color: var(--text-color) !important;
-    font-family: var(--ns-font-sans) !important;
-    font-feature-settings: "tnum" on, "lnum" on;
+    font-family: var(--ns-font-body) !important;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
 }
 
 body::before,
@@ -91,64 +88,58 @@ body::after {
     display: none !important;
 }
 
-/* 标题与按钮采用中英字高一致的紧凑粗黑组，避免 Dela Gothic 缺字撕裂 */
-.site-title,
-.site-title .title-text,
-.nav-menu li a,
-#nsk-left-panel-container h4,
-#nsk-right-panel-container h4,
-.user-setting-panel h2,
-.user-setting-panel h3,
-.user-setting-panel h4,
-.nsk-pager .pager-pos,
-.btn,
-.button-3 {
-    font-family: var(--ns-font-display) !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.03em;
-    line-height: 1.35;
-}
-
-/* --- 3. HEADER 顶栏：双色警戒线 + 斜切导航 + 按钮防重叠 --- */
+/* --- 3. 顶栏、Logo Beta 角标与搜索框 --- */
 header,
 #nsk-head {
     background: var(--bg-main-color) !important;
     border-bottom: 3px solid var(--ns-ink-frame) !important;
     box-shadow: 0 4px 0 var(--main-color), 0 7px 0 var(--ns-ink-frame) !important;
     backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
     margin-bottom: 10px;
 }
 
 .site-title .title-text {
+    font-family: var(--ns-font-ui) !important;
+    font-weight: 700 !important;
+    font-size: 1.38rem !important;
     color: var(--text-color) !important;
     text-transform: uppercase;
     display: inline-block;
-    transform: skewX(-10deg) rotate(-1deg);
+    transform: skewX(-10deg);
     text-shadow: 2px 2px 0px var(--main-color);
+}
+
+/* 修复日间模式 Logo 右上角 beta 字样看不清 */
+.site-title sup,
+.site-title small,
+.site-title span:not(.title-text) {
+    color: var(--main-color) !important;
+    font-weight: 700 !important;
 }
 
 .nav-menu li a {
     color: var(--text-color) !important;
+    font-family: var(--ns-font-body) !important;
+    font-weight: 700 !important;
+    font-size: 0.94rem !important;
     padding: 4px 11px !important;
     margin: 0 2px !important;
-    border-radius: 0 !important;
     display: inline-block;
-    transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 0.14s ease, color 0.14s ease !important;
+    transition: transform 0.15s ease, background-color 0.14s ease, color 0.14s ease !important;
 }
 
 .nav-menu li a:hover,
 .nav-menu li.active a,
 .nav-menu li a.router-link-active {
     background: var(--main-color) !important;
-    color: var(--ns-badge-text) !important;
-    transform: skewX(-12deg) translateY(-1px) rotate(-1deg);
+    color: #ffffff !important;
+    transform: skewX(-10deg) translateY(-1px);
     box-shadow: 3px 3px 0px var(--ns-ink-frame);
 }
 
 #nsk-head .search-box {
-    width: 156px !important;
-    margin-right: 42px !important;
+    width: 162px !important;
+    margin-right: 38px !important;
     position: relative !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -163,33 +154,20 @@ header,
     color: var(--text-color) !important;
     border-radius: 0 !important;
     height: 30px !important;
-    font-family: var(--ns-font-sans) !important;
-    font-weight: 600;
+    font-family: var(--ns-font-body) !important;
+    font-size: 0.84rem !important;
     transform: skewX(-6deg);
     box-shadow: 2px 2px 0px var(--ns-ink-frame);
-    transition: all 0.15s ease !important;
-}
-
-#nsk-head .search-box #search-site2:focus {
-    border-color: var(--main-color) !important;
-    box-shadow: 4px 4px 0px var(--main-color) !important;
-    outline: none !important;
 }
 
 .color-theme-switcher {
     margin-left: 6px !important;
     padding: 4px !important;
     color: var(--main-color) !important;
-    position: relative !important;
     z-index: 25 !important;
-    transition: transform 0.2s ease;
 }
 
-.color-theme-switcher:hover {
-    transform: scale(1.15) rotate(-8deg);
-}
-
-/* --- 4. GLASS-CARD 去毛玻璃化：重塑硬边怪盗剪报面板 --- */
+/* --- 4. 通用面板、左侧分类栏、右侧个人卡与快捷功能区（修复红字与黄底） --- */
 #nsk-body {
     background: transparent !important;
     border: none !important;
@@ -201,7 +179,8 @@ header,
 .post-list-controler,
 .nsk-post-wrapper,
 .comment-container,
-.user-card {
+.user-card,
+.hover-user-card {
     background: var(--bg-main-color) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -211,20 +190,8 @@ header,
     color: var(--text-color) !important;
 }
 
-/* --- 5. CATEGORY-LIST 左侧分类菜单：拔刀突进指令条 --- */
 #nsk-left-panel-container .nsk-panel {
     border-top: 5px solid var(--main-color) !important;
-}
-
-#nsk-left-panel-container h4 {
-    background: var(--ns-ink-frame) !important;
-    color: #ffffff !important;
-    padding: 5px 12px !important;
-    margin: 6px 6px 12px 6px !important;
-    border: none !important;
-    transform: skewX(-10deg) rotate(-1.5deg);
-    box-shadow: 3px 3px 0px var(--main-color);
-    text-transform: uppercase;
 }
 
 #nsk-left-panel-container .category-list a {
@@ -232,103 +199,371 @@ header,
     align-items: center;
     margin: 4px 6px !important;
     padding: 6px 10px !important;
-    font-family: var(--ns-font-sans) !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     color: var(--text-color) !important;
-    border-radius: 0 !important;
     border-left: 3px solid transparent !important;
-    transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 0.14s ease, box-shadow 0.14s ease !important;
+    transition: transform 0.15s ease, background-color 0.14s ease !important;
 }
 
 #nsk-left-panel-container .category-list a:hover,
 #nsk-left-panel-container .category-list li.active a,
 #nsk-left-panel-container .category-list a.router-link-active {
     background: var(--main-color) !important;
-    color: var(--ns-badge-text) !important;
+    color: #ffffff !important;
     border-left: 5px solid var(--sub-color) !important;
-    transform: skewX(-9deg) translateX(7px) !important;
-    box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
+    transform: skewX(-8deg) translateX(6px) !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
 }
 
-/* --- 6. NSK-RIGHT-PANEL-CONTAINER 右侧边栏：怪盗悬赏情报板 --- */
-#nsk-right-panel-container .nsk-panel,
-#nsk-right-panel-container .glass-card {
-    position: relative;
-    border: 2px solid var(--tabs-border) !important;
-    border-right: 6px solid var(--main-color) !important;
-    margin-bottom: 16px !important;
-    box-shadow: var(--ns-shadow-hard) !important;
+/* 右侧边栏：清除日间模式 zecter 统计区残留浅黄底色，恢复清晰黑白字 + 底部留白 */
+#nsk-right-panel-container .nsk-panel {
+    border-right: 5px solid var(--main-color) !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 10px !important;
+    overflow: hidden;
+}
+
+#nsk-right-panel-container .nsk-panel div,
+#nsk-right-panel-container .user-stat,
+.user-card div,
+.hover-user-card div {
+    background-color: transparent !important;
+}
+
+/* 右侧栏个人名字、等级鸡腿数值、快捷功能区链接：统一清晰正文色 + 红色图标点缀 */
+#nsk-right-panel-container a {
+    color: var(--text-color) !important;
+    font-weight: 600 !important;
+    transition: color 0.14s ease, background-color 0.14s ease, transform 0.14s ease !important;
+}
+
+#nsk-right-panel-container a svg,
+#nsk-right-panel-container svg {
+    color: var(--main-color) !important;
 }
 
 #nsk-right-panel-container h4 {
     display: inline-block;
+    font-family: var(--ns-font-body) !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
     background: var(--main-color) !important;
-    color: var(--ns-badge-text) !important;
-    padding: 3px 14px !important;
-    margin: 8px 0 10px 8px !important;
+    color: #ffffff !important;
+    padding: 4px 14px !important;
+    margin: 10px 0 8px 10px !important;
     border: 2px solid var(--ns-ink-frame) !important;
-    transform: skewX(-10deg) rotate(-1deg);
+    transform: skewX(-8deg);
     box-shadow: 3px 3px 0px var(--ns-ink-frame);
-    text-transform: uppercase;
 }
 
-/* --- 7. USER-SETTING-PANEL 个人设置中心：安全屋机密档案室 --- */
-.user-setting-panel,
-.setting-panel,
-#nsk-body .user-setting-panel {
+#nsk-right-panel-container h4 svg {
+    color: #ffffff !important;
+}
+
+/* 蓝框3修复：快捷功能区菜单项清晰排版与悬停拔刀高亮 */
+#nsk-right-panel-container ul li a,
+#nsk-right-panel-container .category-list a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 6px 14px !important;
+    margin: 2px 8px !important;
+    color: var(--text-color) !important;
+    border-left: 3px solid transparent !important;
+}
+
+#nsk-right-panel-container ul li a:hover,
+#nsk-right-panel-container a:hover {
+    color: var(--main-color) !important;
+}
+
+#nsk-right-panel-container ul li a:hover {
+    background: var(--bg-sub-color) !important;
+    border-left: 4px solid var(--main-color) !important;
+    transform: skewX(-6deg) translateX(4px) !important;
+}
+
+/* --- 5. 高优先级锁死「+ 发帖」按钮（彻底解决深色模式变回绿色） --- */
+:root body .btn,
+:root body .button-3,
+:root body .btn.new-discussion,
+:root body.dark-layout .btn,
+:root body.dark-layout .button-3,
+:root body.dark-layout .btn.new-discussion,
+:root body #nsk-right-panel-container a.btn,
+:root body #nsk-right-panel-container .new-discussion {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: var(--ns-font-body) !important;
+    font-weight: 700 !important;
+    font-size: 0.94rem !important;
+    letter-spacing: 0.06em !important;
+    background: var(--main-color) !important;
+    background-color: var(--main-color) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 2px solid var(--ns-ink-frame) !important;
+    border-radius: 0 !important;
+    transform: skewX(-8deg);
+    box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
+    margin-bottom: 14px !important;
+    transition: transform 0.14s ease, background-color 0.14s ease !important;
+}
+
+:root body .btn svg,
+:root body .btn.new-discussion svg {
+    color: #ffffff !important;
+}
+
+:root body .btn:hover,
+:root body .button-3:hover,
+:root body .btn.new-discussion:hover,
+:root body.dark-layout .btn.new-discussion:hover {
+    background: var(--sub-color) !important;
+    background-color: var(--sub-color) !important;
+    color: #141212 !important;
+    transform: skewX(-8deg) translate(-2px, -2px) !important;
+}
+
+:root body .btn:hover svg,
+:root body .btn.new-discussion:hover svg {
+    color: #141212 !important;
+}
+
+/* --- 6. 蓝框1 & 蓝框2 修复：列表顶栏排序器 (.sorter) 与分页器 (.nsk-pager) --- */
+.post-list-controler {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 42px !important;
+    height: auto !important;
+    padding: 6px 12px !important;
+    margin-bottom: 12px !important;
+    border-bottom: 3px solid var(--main-color) !important;
+    overflow: visible !important;
+}
+
+/* 蓝框1：左上角「新评论 | 新帖子」切换按钮 */
+.post-list-controler .sorter {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+:root body .post-list-controler .sorter a {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 28px !important;
+    padding: 0 12px !important;
+    font-family: var(--ns-font-body) !important;
+    font-weight: 700 !important;
+    font-size: 0.84rem !important;
+    background: var(--bg-sub-color) !important;
+    color: var(--text-color) !important;
+    border: 1.5px solid var(--tabs-border) !important;
+    border-radius: 0 !important;
+    transform: skewX(-10deg);
+    transition: all 0.14s ease !important;
+}
+
+:root body .post-list-controler .sorter a:hover {
+    border-color: var(--main-color) !important;
+    color: var(--main-color) !important;
+}
+
+/* 当前激活态 a.selected -> 怪盗猩红底 + 纯白字 + 硬黑阴影 */
+:root body .post-list-controler .sorter a.selected,
+:root body .post-list-controler .sorter a.active {
+    background: var(--main-color) !important;
+    color: #ffffff !important;
+    border-color: var(--ns-ink-frame) !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+}
+
+/* 蓝框2：右上角与底部分页器 <.pager-prev .pager-pos .pager-cur .pager-next> */
+.nsk-pager {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    overflow: visible !important;
+    padding: 2px 0 !important;
+}
+
+:root body .nsk-pager .pager-pos,
+:root body .nsk-pager .pager-prev,
+:root body .nsk-pager .pager-next {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    line-height: 1 !important;
+    padding: 0 7px !important;
+    margin: 0 1px !important;
+    box-sizing: border-box !important;
+    font-family: var(--ns-font-ui) !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    background: var(--bg-sub-color) !important;
+    color: var(--text-color) !important;
+    border: 1.5px solid var(--tabs-border) !important;
+    border-radius: 0 !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease !important;
+}
+
+:root body .nsk-pager .pager-prev svg,
+:root body .nsk-pager .pager-next svg {
+    color: var(--text-color) !important;
+    fill: currentColor !important;
+}
+
+:root body .nsk-pager .pager-pos:hover,
+:root body .nsk-pager .pager-prev:hover,
+:root body .nsk-pager .pager-next:hover {
+    border-color: var(--main-color) !important;
+    color: var(--main-color) !important;
+    transform: skewX(-8deg) translateY(-1px);
+}
+
+/* 当前页码 .pager-cur 醒目猩红高亮 */
+:root body .nsk-pager .pager-cur,
+:root body .nsk-pager .pager-pos.pager-cur,
+:root body .nsk-pager a.active {
+    background: var(--main-color) !important;
+    color: #ffffff !important;
+    border: 1.5px solid var(--ns-tarot-gold) !important;
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    transform: skewX(-8deg) !important;
+}
+
+/* --- 7. 图2完整修复：搜索弹窗 (.search-overlay) P5 战术检索台改造 --- */
+.search-overlay {
+    background: rgba(10, 9, 12, 0.72) !important;
+    backdrop-filter: blur(3px) !important;
+}
+
+.search-overlay .glass-card {
     background: var(--bg-main-color) !important;
     border: 3px solid var(--tabs-border) !important;
     border-top: 7px solid var(--main-color) !important;
     border-radius: 2px !important;
-    box-shadow: var(--ns-shadow-red) !important;
-    padding: 20px !important;
+    box-shadow: 8px 8px 0px var(--ns-ink-frame) !important;
     color: var(--text-color) !important;
 }
 
-.user-setting-panel h2,
-.user-setting-panel h3,
-.user-setting-panel h4 {
-    display: inline-block;
-    background: var(--ns-ink-frame) !important;
-    color: #ffffff !important;
-    padding: 4px 16px !important;
-    transform: skewX(-8deg) rotate(-0.8deg);
-    border-left: 5px solid var(--main-color) !important;
-    box-shadow: 3px 3px 0px var(--main-color);
-    margin-bottom: 16px !important;
+/* 搜索弹窗顶部 Tab：帖子 | 用户 | 谷歌（替换绿色下划线） */
+.search-overlay .glass-tabs {
+    background: transparent !important;
+    border-bottom: 2px solid var(--tabs-border) !important;
 }
 
-.user-setting-panel input,
-.user-setting-panel textarea,
-.user-setting-panel select,
-input[type="text"],
-input[type="password"],
-input[type="email"],
-textarea,
-select {
+.search-overlay .glass-tabs a,
+.search-overlay .glass-tabs div,
+.search-overlay .glass-tabs span,
+.search-overlay .tab-item {
+    color: var(--fade-color) !important;
+    font-weight: 700 !important;
+}
+
+.search-overlay .glass-tabs .active,
+.search-overlay .glass-tabs .selected,
+.search-overlay .glass-tabs [class*="active"] {
+    color: var(--main-color) !important;
+    border-bottom-color: var(--main-color) !important;
+}
+
+/* 搜索弹窗分类筛选栏：全部 | 日常 | 技术...（替换绿底与纯白胶囊） */
+.search-overlay .sub-nav a,
+.search-overlay .sub-nav span,
+.search-overlay .sub-nav button,
+.search-overlay .sub-nav div[class*="item"] {
+    background: var(--bg-sub-color) !important;
+    color: var(--text-color) !important;
+    border: 1.5px solid var(--tabs-border) !important;
+    border-radius: 0 !important;
+    font-weight: 700 !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame);
+    transition: all 0.14s ease !important;
+}
+
+.search-overlay .sub-nav .active,
+.search-overlay .sub-nav .selected,
+.search-overlay .sub-nav [class*="active"] {
+    background: var(--main-color) !important;
+    color: #ffffff !important;
+    border-color: var(--ns-ink-frame) !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+}
+
+/* 搜索弹窗输入框与右侧绿色「Q 搜索」按钮 */
+.search-overlay input {
     background: var(--ns-code-bg) !important;
     color: var(--text-color) !important;
     border: 2px solid var(--tabs-border) !important;
     border-radius: 0 !important;
-    font-family: var(--ns-font-sans) !important;
-    transition: box-shadow 0.15s ease, border-color 0.15s ease !important;
+    box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.08) !important;
 }
 
-.user-setting-panel input:focus,
-.user-setting-panel textarea:focus,
-.user-setting-panel select:focus,
-textarea:focus {
+.search-overlay input:focus {
     border-color: var(--main-color) !important;
-    box-shadow: 4px 4px 0px var(--main-color) !important;
+    box-shadow: 3px 3px 0px var(--main-color) !important;
     outline: none !important;
 }
 
-/* --- 8. 置顶预告信栏：彻底移除 carousel-mask 割裂遮罩 --- */
+.search-overlay button,
+.search-overlay .search-btn,
+.search-overlay [type="submit"] {
+    background: var(--main-color) !important;
+    background-color: var(--main-color) !important;
+    color: #ffffff !important;
+    border: 2px solid var(--ns-ink-frame) !important;
+    border-radius: 0 !important;
+    font-weight: 700 !important;
+    transform: skewX(-8deg);
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+}
+
+.search-overlay button:hover {
+    background: var(--sub-color) !important;
+    color: #141212 !important;
+}
+
+/* 搜索历史胶囊：替换刺眼纯白圆角底与绿色小标 */
+.search-overlay .search-history a,
+.search-overlay .search-history .history-item,
+.search-overlay .search-history > div > div,
+.search-overlay .search-history > div > span {
+    background: var(--bg-sub-color) !important;
+    color: var(--text-color) !important;
+    border: 1.5px solid var(--tabs-border) !important;
+    border-radius: 2px !important;
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    font-weight: 600 !important;
+}
+
+/* 搜索历史内部的 [Dev] [全部] 小徽标 -> P5黑金铭牌 */
+.search-overlay .search-history span span,
+.search-overlay .search-history a span:last-child,
+.search-overlay .search-history .tag,
+.search-overlay .search-history .badge {
+    background: var(--ns-tarot-bg) !important;
+    color: var(--ns-tarot-gold) !important;
+    border-radius: 0 !important;
+    padding: 1px 6px !important;
+    font-size: 0.75rem !important;
+    transform: skewX(-8deg);
+}
+
+/* --- 8. 置顶栏与首页帖子流 --- */
 .carousel-mask {
     display: none !important;
-    background: transparent !important;
     opacity: 0 !important;
-    pointer-events: none !important;
 }
 
 .topic-carousel-wrapper {
@@ -351,12 +586,6 @@ textarea:focus {
     transform: none !important;
 }
 
-/* --- 9. 主帖列表：漫画分镜卡片流 & 协调混排 --- */
-.post-list-controler {
-    border-bottom: 3px solid var(--main-color) !important;
-    margin-bottom: 12px !important;
-}
-
 #nsk-body-left > ul.post-list {
     background: transparent !important;
 }
@@ -369,7 +598,7 @@ textarea:focus {
     margin-bottom: 10px !important;
     padding: 12px 16px !important;
     box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
-    transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.16s ease, border-color 0.14s ease, background-color 0.14s ease !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.14s ease, background-color 0.14s ease !important;
 }
 
 #nsk-body-left > ul.post-list > .post-list-item:hover {
@@ -381,17 +610,15 @@ textarea:focus {
 }
 
 .post-title a {
-    font-family: var(--ns-font-sans) !important;
     color: var(--text-color) !important;
-    font-weight: 700;
-    font-size: 1.02rem;
-    line-height: 1.5;
-    vertical-align: middle;
+    font-weight: 700 !important;
+    font-size: 1.02rem !important;
+    line-height: 1.5 !important;
 }
 
 .post-title a:visited {
     color: var(--fade-color) !important;
-    font-weight: 500;
+    font-weight: 500 !important;
 }
 
 .post-title a:hover {
@@ -403,179 +630,125 @@ textarea:focus {
 .post-info time {
     color: var(--fade-color) !important;
     font-family: var(--ns-font-mono) !important;
-    font-size: 0.8rem;
+    font-size: 0.78rem !important;
 }
 
 .post-info .info-author a,
 .post-info .info-last-commenter a {
-    font-family: var(--ns-font-sans) !important;
-    font-weight: 700;
+    font-family: var(--ns-font-body) !important;
+    color: var(--text-color) !important;
+    opacity: 0.85;
+    font-weight: 600 !important;
 }
 
-/* 剪报撕纸斜切分类标签 */
+.post-info .info-author a:hover,
+.post-info .info-last-commenter a:hover {
+    color: var(--main-color) !important;
+    opacity: 1;
+}
+
 .post-category {
     display: inline-block;
-    font-family: var(--ns-font-sans) !important;
+    font-family: var(--ns-font-body) !important;
     background: var(--main-color) !important;
-    color: var(--ns-badge-text) !important;
+    color: #ffffff !important;
     border: 1px solid var(--ns-ink-frame) !important;
     border-radius: 0 !important;
     padding: 1px 9px !important;
-    font-weight: 800 !important;
-    font-size: 0.78rem;
-    line-height: 1.4;
-    transform: skewX(-12deg);
+    font-weight: 700 !important;
+    font-size: 0.76rem !important;
+    transform: skewX(-10deg);
     box-shadow: 2px 2px 0px var(--ns-ink-frame);
 }
 
-/* --- 10. 新增突破：楼层号 (#1, #2...) P5 怪盗星芒切角徽章 --- */
-.floor-link,
-.floor-num,
-.post-floor,
-.comment-floor,
-.nsk-content-meta-info a[href*="#"],
-.content-item a.floor-link {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-family: var(--ns-font-display) !important;
-    font-weight: 900 !important;
-    font-size: 0.86rem !important;
-    line-height: 1.1 !important;
-    letter-spacing: 0.04em !important;
-    background: var(--ns-tarot-bg) !important;
-    color: #ffffff !important;
-    padding: 3px 11px 3px 9px !important;
-    margin-left: 6px !important;
-    border: none !important;
-    text-decoration: none !important;
-    /* P5 不对称战术斜切多边形 */
-    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
-    filter: drop-shadow(3px 3px 0px var(--main-color));
-    transform: rotate(-2deg);
-    transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.3), background-color 0.14s ease, color 0.14s ease, filter 0.14s ease !important;
-}
-
-/* 楼层号前置怪盗星芒印记 */
-.floor-link::before,
-.floor-num::before,
-.post-floor::before,
-.comment-floor::before,
-.nsk-content-meta-info a[href*="#"]::before {
-    content: "★";
-    color: var(--ns-tarot-gold);
-    font-size: 0.72rem;
-    margin-right: 4px;
-    display: inline-block;
-    transform: rotate(12deg);
-}
-
-/* 悬停楼层号：猩红反转 + 拔刀放大 */
-.floor-link:hover,
-.floor-num:hover,
-.post-floor:hover,
-.comment-floor:hover,
-.nsk-content-meta-info a[href*="#"]:hover {
-    background: var(--main-color) !important;
-    color: var(--ns-badge-text) !important;
-    filter: drop-shadow(3px 3px 0px var(--ns-ink-frame));
-    transform: scale(1.1) rotate(1deg) translateY(-1px) !important;
-}
-
-.floor-link:hover::before,
-.nsk-content-meta-info a[href*="#"]:hover::before {
-    color: #ffffff;
-}
-
-/* --- 11. 新增突破：用户等级徽章 / 身份铭牌 P5 塔罗秘仪黑金卡 --- */
-.user-level,
-.level-badge,
-.level-tag,
-.role-tag,
-.role-badge,
-.op-tag,
-.author-tag,
+/* --- 9. 塔罗黑金铭牌（只读 / 楼主 / 博主）与星芒切角楼层号 (#0, #1...) --- */
 .nsk-badge,
-.member-level,
-.author-info .badge,
-.nsk-content-meta-info .badge,
-span[class*="level"],
-span[class*="rank"] {
+.role-tag,
+.nsk-content-meta-info .nsk-badge {
     display: inline-flex !important;
     align-items: center !important;
-    font-family: var(--ns-font-display) !important;
-    font-weight: 800 !important;
+    font-family: var(--ns-font-body) !important;
+    font-weight: 700 !important;
     font-size: 0.74rem !important;
-    line-height: 1.2 !important;
-    letter-spacing: 0.05em !important;
-    text-transform: uppercase;
-    background: linear-gradient(135deg, var(--ns-tarot-bg) 78%, var(--main-color) 78%) !important;
+    line-height: 1.25 !important;
+    background: linear-gradient(135deg, var(--ns-tarot-bg) 76%, var(--main-color) 76%) !important;
     color: var(--ns-tarot-gold) !important;
-    border: 1.5px solid var(--ns-tarot-gold) !important;
-    outline: 1.5px solid var(--ns-ink-frame);
+    border: 1px solid var(--ns-tarot-gold) !important;
     border-radius: 0 !important;
-    padding: 1px 9px 1px 7px !important;
-    margin: 0 5px !important;
-    transform: skewX(-14deg) rotate(-1deg);
+    padding: 1px 8px 1px 6px !important;
+    margin: 0 4px !important;
+    transform: skewX(-12deg);
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-    vertical-align: middle;
-    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
-/* 塔罗秘仪四角星前缀 */
-.user-level::before,
-.level-badge::before,
-.level-tag::before,
-.role-tag::before,
-.op-tag::before,
 .nsk-badge::before,
-.author-info .badge::before {
+.role-tag::before {
     content: "✦";
     color: #ffffff;
     font-size: 0.68rem;
     margin-right: 3px;
 }
 
-.user-level:hover,
-.level-badge:hover,
-.role-tag:hover,
-.op-tag:hover,
-.nsk-badge:hover {
-    transform: skewX(-14deg) translate(-1px, -1px) scale(1.05);
+.floor-link,
+a.floor-link,
+.nsk-post .floor-link,
+.comment-container .floor-link,
+.content-item .floor-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: var(--ns-font-ui) !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.1 !important;
+    background: var(--ns-tarot-bg) !important;
+    color: var(--ns-tarot-gold) !important;
+    border: 1.5px solid var(--main-color) !important;
+    border-radius: 0 !important;
+    padding: 3px 10px 3px 8px !important;
+    transform: skewX(-12deg) rotate(-2deg);
     box-shadow: 3px 3px 0px var(--main-color) !important;
+    transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.3), background-color 0.14s ease, color 0.14s ease !important;
 }
 
-/* 楼主 (OP) / 管理员专属绯红金边逆位强化 */
-.op-tag,
-.author-tag,
-.role-admin,
-.role-mod {
+.floor-link::before {
+    content: "★";
+    color: var(--main-color);
+    font-size: 0.74rem;
+    margin-right: 3px;
+}
+
+.floor-link:hover {
     background: var(--main-color) !important;
     color: #ffffff !important;
-    border-color: #ffffff !important;
-    box-shadow: 2px 2px 0px var(--ns-tarot-gold) !important;
+    border-color: var(--ns-tarot-gold) !important;
+    transform: skewX(-12deg) scale(1.18) rotate(2deg) !important;
 }
 
-/* 用户头像框：P5 怪盗团切角剪影相框 */
-.nsk-post .avatar img,
-.comment-container .avatar img,
-.post-list-item .avatar img,
-img.avatar {
-    border-radius: 2px !important;
-    border: 2px solid var(--ns-ink-frame) !important;
+.floor-link:hover::before {
+    color: var(--ns-tarot-gold);
+}
+
+/* 用户悬浮小名片 (.hover-user-card) 按钮修复 */
+.hover-user-card,
+.user-card {
+    border: 2px solid var(--main-color) !important;
+    box-shadow: 6px 6px 0px var(--ns-ink-frame) !important;
+}
+
+.hover-user-card button,
+.hover-user-card .btn,
+.user-card button {
+    font-family: var(--ns-font-body) !important;
+    font-weight: 700 !important;
+    background: var(--ns-tarot-bg) !important;
+    color: var(--ns-tarot-gold) !important;
+    border: 1.5px solid var(--ns-tarot-gold) !important;
+    transform: skewX(-8deg) !important;
     box-shadow: 3px 3px 0px var(--main-color) !important;
-    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
 }
 
-.nsk-post .avatar img:hover,
-.comment-container .avatar img:hover,
-.post-list-item .avatar img:hover,
-img.avatar:hover {
-    transform: rotate(-4deg) scale(1.06);
-    box-shadow: 4px 4px 0px var(--ns-tarot-gold) !important;
-}
-
-/* --- 12. 帖子详情页正文、代码高亮与战斗按钮 --- */
+/* --- 10. 帖子详情页正文（仅正文超链接标红）与代码块 --- */
 .nsk-post {
     background: var(--bg-main-color) !important;
     border: 2px solid var(--tabs-border) !important;
@@ -586,25 +759,22 @@ img.avatar:hover {
 
 .content-item {
     border-bottom: 2px dashed var(--tabs-border) !important;
-    padding-top: 14px !important;
-    padding-bottom: 14px !important;
+    padding: 14px 0 !important;
 }
 
 article,
 .post-content {
-    font-family: var(--ns-font-sans) !important;
+    font-family: var(--ns-font-body) !important;
     color: var(--text-color) !important;
-    font-size: 0.98rem;
-    line-height: 1.8;
-    word-break: break-word;
+    font-size: 0.98rem !important;
+    line-height: 1.8 !important;
 }
 
 article a,
 .post-content a {
-    color: var(--link-color) !important;
+    color: var(--ns-article-link) !important;
     font-weight: 700;
     text-decoration: underline !important;
-    text-decoration-thickness: 2px !important;
     text-underline-offset: 3px;
 }
 
@@ -612,14 +782,22 @@ article pre,
 .post-content pre,
 article code,
 .post-content code,
-.CodeMirror,
-.CodeMirror-gutters {
+article pre span,
+.post-content pre span,
+.CodeMirror {
     font-family: var(--ns-font-mono) !important;
+    font-size: 0.86rem !important;
+    line-height: 1.6 !important;
+}
+
+article pre,
+.post-content pre {
     background: var(--ns-code-bg) !important;
     color: var(--text-color) !important;
     border: 2px solid var(--tabs-border) !important;
+    border-left: 5px solid var(--main-color) !important;
     border-radius: 0 !important;
-    font-size: 0.88rem;
+    padding: 12px 14px !important;
 }
 
 article blockquote,
@@ -632,50 +810,31 @@ article blockquote,
     padding: 10px 16px !important;
 }
 
-.btn,
-.button-3 {
-    background: var(--main-color) !important;
-    color: var(--ns-badge-text) !important;
+.avatar img,
+img.avatar,
+.avatar-normal {
+    border-radius: 2px !important;
     border: 2px solid var(--ns-ink-frame) !important;
-    border-radius: 0 !important;
-    transform: skewX(-10deg);
-    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
-    transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 0.12s ease !important;
+    box-shadow: 3px 3px 0px var(--main-color) !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
 }
 
-.btn:hover,
-.button-3:hover {
-    background: var(--sub-color) !important;
-    color: #111111 !important;
-    transform: skewX(-10deg) translate(-2px, -2px);
+.avatar img:hover,
+img.avatar:hover {
+    transform: rotate(-4deg) scale(1.06);
+    box-shadow: 4px 4px 0px var(--ns-tarot-gold) !important;
 }
 
-.nsk-pager .pager-pos {
+.user-setting-panel,
+.setting-panel {
     background: var(--bg-main-color) !important;
-    border: 2px solid var(--tabs-border) !important;
-    color: var(--text-color) !important;
-    border-radius: 0 !important;
-    transform: skewX(-8deg);
-    box-shadow: 2px 2px 0px var(--ns-ink-frame);
-}
-
-.nsk-pager .pager-cur {
-    background: var(--main-color) !important;
-    border-color: var(--ns-ink-frame) !important;
-    color: var(--ns-badge-text) !important;
-    transform: skewX(-8deg) scale(1.08);
+    border: 3px solid var(--tabs-border) !important;
+    border-top: 7px solid var(--main-color) !important;
+    box-shadow: var(--ns-shadow-red) !important;
 }
 
 footer {
     background: var(--bg-main-color) !important;
     border-top: 3px solid var(--ns-ink-frame) !important;
     color: var(--fade-color) !important;
-}
-
-.msc-content {
-    background: var(--bg-main-color) !important;
-    color: var(--text-color) !important;
-    border: 3px solid var(--main-color) !important;
-    border-radius: 0 !important;
-    box-shadow: 6px 6px 0px var(--ns-ink-frame) !important;
 }
