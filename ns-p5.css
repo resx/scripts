@@ -1152,10 +1152,11 @@ body.dark-layout #left-slide-panel,
 }
 
 /* ==========================================================================
-   NodeSeek × Persona 5 - V5.1 移动端顶栏对齐 & /setting 设置页专项修复补丁
+   NodeSeek × Persona 5 - V5.2 顶栏严格等高对齐 & 设置页侧边浮层重构补丁
+   (请用本段完全替换之前的 V5.1 补丁部分)
    ========================================================================== */
 
-/* --- 1. 全端通用补齐：所有尺寸头像统一 P5 红黑切角相框 + 限制异常巨大齿轮 SVG --- */
+/* --- 1. 全尺寸头像 P5 红黑切角相框 & 齿轮角标尺寸锁死 --- */
 .avatar img,
 img.avatar,
 .avatar-normal,
@@ -1169,7 +1170,6 @@ img[src*="/avatar/"] {
     box-sizing: border-box !important;
 }
 
-/* 锁死设置页与个人卡里的齿轮/装饰 SVG 尺寸，防止膨胀遮挡头像 */
 .nsk-panel svg,
 .glass-card svg,
 .user-card svg,
@@ -1178,184 +1178,224 @@ img[src*="/avatar/"] {
     max-height: 22px !important;
 }
 
-/* 若头像是带齿轮遮罩的上传触发层，将其缩小移至右下角角标位置 */
-a[href*="/setting"] svg,
-.avatar-wrapper svg,
-.user-info svg {
-    width: 18px !important;
-    height: 18px !important;
-}
-
-/* --- 2. 设置页 (/setting) 侧边菜单改造：消除灰底与原谅绿激活字 --- */
-div[class*="setting"] ul,
-div[class*="setting"] .menu,
-div[class*="setting"] .nav,
-#nsk-body ul.menu,
-#nsk-body .setting-nav,
-#nsk-body-left > div > ul {
-    background: var(--bg-sub-color) !important;
-    border: 2px solid var(--tabs-border) !important;
-    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
-}
-
-div[class*="setting"] li a,
-#nsk-body ul.menu li a,
-#nsk-body .setting-nav a {
-    color: var(--text-color) !important;
-    font-weight: 700 !important;
-    border-radius: 0 !important;
-}
-
-/* 接管「论坛扩展」等当前激活项的原生绿字 -> P5 猩红斜切高亮块 */
-div[class*="setting"] li.active a,
-div[class*="setting"] li a.active,
-div[class*="setting"] li a.selected,
-div[class*="setting"] a.router-link-active,
-#nsk-body a.router-link-exact-active {
-    background: var(--main-color) !important;
-    color: #ffffff !important;
-    padding: 4px 10px !important;
-    display: inline-block !important;
-    transform: skewX(-8deg);
-    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-}
-
-/* --- 3. 移动端窄屏深度修复 (<= 768px) --- */
+/* --- 2. 移动端顶栏 (#nsk-head) 像素级等高居中修复 --- */
 @media screen and (max-width: 768px) {
-    /* 3.1 顶栏单行严格水平居中对齐，杜绝 Logo 换行与双搜索图标 */
     header,
     #nsk-head {
-        height: 48px !important;
-        min-height: 48px !important;
-        padding: 0 6px !important;
-        display: flex !important;
-        align-items: center !important;
+        height: 46px !important;
+        min-height: 46px !important;
+        max-height: 46px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
     }
 
-    #nsk-head > .nsk-container,
-    #nsk-head > div {
+    /* 顶栏主容器及左右两侧分组容器：全部锁死 100% 满高 + Flex 垂直居中 */
+    #nsk-head .nsk-container,
+    #nsk-head > div,
+    #nsk-head > div > div {
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
         align-items: center !important;
-        justify-content: space-between !important;
-        width: 100% !important;
-        height: 48px !important;
+        height: 100% !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        box-sizing: border-box !important;
     }
 
-    /* 接管左上角原谅绿汉堡菜单按钮 -> P5 怪盗红方块 */
-    #nsk-head button,
-    #nsk-head .menu-btn,
-    #nsk-head .mobile-menu-btn,
-    #nsk-head > div > div:first-child {
-        background: transparent !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        height: 36px !important;
-    }
-
-    /* 若汉堡按钮自身带绿底类，强制转为红黑斜切 */
-    #nsk-head [style*="background"],
-    #nsk-head .btn-menu,
-    #nsk-head .hamburger {
-        background: var(--main-color) !important;
-        color: #ffffff !important;
-        border: 1.5px solid var(--ns-ink-frame) !important;
-    }
-
-    /* 强制 Logo 图标与 NodeSeek 文字同行不折行 */
-    .site-title,
-    #nsk-head a.site-title,
-    #nsk-head a[href="/"] {
-        display: inline-flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        white-space: nowrap !important;
-        gap: 5px !important;
-        height: 48px !important;
-        line-height: 1 !important;
-        margin: 0 4px !important;
-        overflow: visible !important;
-    }
-
-    .site-title .title-text,
-    #nsk-head a[href="/"] span {
-        font-size: 1.05rem !important;
-        line-height: 1 !important;
-        white-space: nowrap !important;
-        display: inline-block !important;
-        transform: skewX(-8deg) !important;
-        margin: 0 !important;
-    }
-
-    /* 隐藏移动端多余的桌面版长条搜索框（保留顶栏原生放大镜按钮），彻底腾出顶栏空间 */
+    /* 隐藏桌面端残留的长条搜索框 */
     #nsk-head .search-box {
         display: none !important;
     }
 
-    /* 统一顶栏右侧所有图标按钮（通知铃铛、搜索、月亮/太阳、发帖+号）高度与垂直对齐 */
+    /* 顶栏内所有可点击格子（左侧汉堡按钮、右侧铃铛/搜索/月亮/+号）：统一满高 43px 垂直水平双居中 */
     #nsk-head a,
-    #nsk-head span,
-    .color-theme-switcher {
+    #nsk-head button,
+    #nsk-head .color-theme-switcher,
+    #nsk-head > div > div > span,
+    #nsk-head > div > div > div {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
+        height: 100% !important;
+        line-height: 1 !important;
+        vertical-align: middle !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 左上角原谅绿汉堡菜单按钮 -> 替换为怪盗猩红底块且铺满顶栏高度 */
+    #nsk-head .mobile-menu-btn,
+    #nsk-head .menu-switch,
+    #nsk-head > div > *:first-child > *:first-child:not(.site-title):not([href="/"]) {
+        background: var(--main-color) !important;
+        background-color: var(--main-color) !important;
+        color: #ffffff !important;
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 100% !important;
+        padding: 0 !important;
+        border-right: 2px solid var(--ns-ink-frame) !important;
+    }
+
+    #nsk-head > div > *:first-child > *:first-child:not(.site-title):not([href="/"]) svg {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+    }
+
+    /* Logo 图标与 NodeSeek 文字严格水平中线对齐，不再下沉贴红线 */
+    .site-title,
+    #nsk-head a.site-title,
+    #nsk-head a[href="/"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 0 10px !important;
+        height: 100% !important;
+        white-space: nowrap !important;
+        transform: none !important;
+    }
+
+    .site-title svg,
+    #nsk-head a[href="/"] svg,
+    #nsk-head a[href="/"] img {
+        display: block !important;
+        margin: 0 !important;
+    }
+
+    .site-title .title-text,
+    #nsk-head a[href="/"] span {
+        font-size: 1.08rem !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: inline-block !important;
+        transform: skewX(-8deg) !important;
+    }
+
+    /* 右侧图标组（铃铛、放大镜、月亮、+号）：等宽 38px 格子 + 统一分割线 + 图标居中 */
+    #nsk-head .color-theme-switcher,
+    #nsk-head a[href="/notification"],
+    #nsk-head a[href="/new-discussion"],
+    #nsk-head > div > *:last-child > * {
+        min-width: 38px !important;
+        padding: 0 8px !important;
+        height: 100% !important;
+        border-left: 1px solid var(--tabs-border) !important;
+    }
+
+    #nsk-head svg {
+        display: block !important;
+        margin: auto !important;
         vertical-align: middle !important;
     }
 
-    .color-theme-switcher {
-        height: 34px !important;
-        width: 34px !important;
+    /* --- 3. 设置页 (/setting) 左侧灰色悬浮菜单靶向改造（按 DOM 拓扑定位，无需猜类名） --- */
+    /* 设置页下方主面板转为上下 Flex 布局，取消内部绝对定位菜单对右侧表单的遮挡 */
+    #nsk-body .nsk-panel,
+    #nsk-body-left > div:nth-child(2),
+    #nsk-body > div > div:nth-child(2) {
+        display: flex !important;
+        flex-direction: column !important;
+        position: relative !important;
+    }
+
+    /* 精准命中包含 a[href*="#extend"]（即“个人信息…论坛扩展”菜单容器）的父元素！
+       利用现代浏览器原生支持的 :has() 选择器，100% 锁死这个灰色侧边栏，不论它叫什么 class */
+    *:has(> a[href*="#extend"]),
+    *:has(> li > a[href*="#extend"]),
+    *:has(> div > a[href*="#extend"]),
+    *:has(> a[href*="/setting#"]),
+    *:has(> li > a[href*="/setting#"]) {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 10px !important;
+        margin: 0 0 12px 0 !important;
+        box-sizing: border-box !important;
+        background: var(--bg-sub-color) !important;
+        background-color: var(--bg-sub-color) !important;
+        border: 2px solid var(--tabs-border) !important;
+        border-left: 6px solid var(--main-color) !important;
+        box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+        z-index: 5 !important;
+    }
+
+    /* 如果“确定”按钮被包裹在左侧菜单底部，让它保持紧凑不拉高导航栏 */
+    *:has(> a[href*="#extend"]) li,
+    *:has(> a[href*="/setting#"]) li {
+        list-style: none !important;
+        display: inline-flex !important;
         margin: 0 !important;
         padding: 0 !important;
     }
 
-    /* 3.2 修复设置页 (/setting) 侧边灰色菜单遮挡右侧文本框：改为上下纵向流式堆叠 */
-    .user-setting-panel,
-    .setting-panel,
-    #nsk-body .nsk-panel {
-        position: relative !important;
-        overflow-x: hidden !important;
+    /* 菜单内每一项（个人信息、安全…论坛扩展）转为横向 P5 斜切战术小标签 */
+    a[href*="#extend"],
+    a[href*="/setting#"],
+    *:has(> a[href*="#extend"]) > a,
+    *:has(> li > a[href*="#extend"]) li > a {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 5px 10px !important;
+        margin: 0 !important;
+        font-size: 0.84rem !important;
+        font-weight: 700 !important;
+        color: var(--text-color) !important;
+        background: var(--bg-main-color) !important;
+        border: 1.5px solid var(--tabs-border) !important;
+        transform: skewX(-8deg);
     }
 
-    /* 让设置页的左右分栏容器在手机端自动转为上下排列，不再浮层遮挡输入框 */
-    #nsk-body-left > div[class*="setting"],
-    #nsk-body > div[class*="setting"],
-    .setting-container,
-    .setting-layout {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 12px !important;
-    }
-
-    /* 设置页子导航在手机端转为顶部横向可滑动标签栏，不占左侧宽度 */
-    .setting-nav,
-    .user-setting-panel ul,
-    #nsk-body div[style*=" grey"],
-    #nsk-body div[class*="menu"] {
-        position: static !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-        padding: 8px !important;
-        margin-bottom: 10px !important;
-        box-sizing: border-box !important;
-        background: var(--bg-sub-color) !important;
-        border: 2px solid var(--tabs-border) !important;
-    }
-
-    /* 设置页右侧表单与自定义 CSS 输入框占满 100% 宽度 */
-    .user-setting-panel textarea,
-    #nsk-body textarea {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        margin-top: 6px !important;
+    /* 彻底干掉「论坛扩展」的原谅绿文字，改为怪盗红底白字激活块 */
+    a[href*="#extend"].active,
+    a[href*="#extend"].selected,
+    a[href*="#extend"].router-link-active,
+    a[href*="/setting#"].active,
+    a[href*="/setting#"].selected,
+    a[href*="/setting#"].router-link-active,
+    *:has(> a[href*="#extend"]) .active,
+    *:has(> a[href*="#extend"]) [class*="active"],
+    *:has(> li > a[href*="#extend"]) li.active a {
+        background: var(--main-color) !important;
+        background-color: var(--main-color) !important;
+        color: #ffffff !important;
+        border-color: var(--ns-tarot-gold) !important;
+        box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
     }
 }
 
+/* 桌面端同步接管设置页左侧菜单背景与绿字激活态 */
+*:has(> a[href*="#extend"]),
+*:has(> li > a[href*="#extend"]),
+*:has(> a[href*="/setting#"]),
+*:has(> li > a[href*="/setting#"]) {
+    background: var(--bg-sub-color) !important;
+    border-right: 3px solid var(--main-color) !important;
+}
+
+a[href*="#extend"],
+a[href*="/setting#"],
+*:has(> a[href*="#extend"]) a,
+*:has(> li > a[href*="#extend"]) a {
+    color: var(--text-color) !important;
+    font-weight: 700 !important;
+}
+
+*:has(> a[href*="#extend"]) .active,
+*:has(> a[href*="#extend"]) [class*="active"],
+*:has(> li > a[href*="#extend"]) li.active a,
+*:has(> li > a[href*="/setting#"]) li.active a {
+    background: var(--main-color) !important;
+    color: #ffffff !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+}
