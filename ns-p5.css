@@ -1,11 +1,11 @@
 /* ==========================================================================
-   NodeSeek × Persona 5 Theme V5.0 (Desktop + Mobile 全端完整终极版)
-   日夜双模式护眼 | 原生变量接管 | 搜索弹窗/侧滑抽屉/移动导航条全覆盖
+   NodeSeek × Persona 5 Theme V6.0 (Desktop + Mobile 全端纯净定稿版)
+   精准命中 .meta-button | 修复分类栏点击遮挡 | 手机排序与翻页严格同行 | 顶栏等高重构
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap");
 
-/* --- 1. 双模式核心调色盘 --- */
+/* --- 1. 日夜双模式核心调色盘 --- */
 :root,
 body.light-layout {
     --main-color: #c91f27;
@@ -88,34 +88,98 @@ body::after {
     display: none !important;
 }
 
-/* --- 3. 桌面顶栏与导航菜单 --- */
+/* --- 3. 顶栏 (#nsk-head)、Logo 常驻特效与 .meta-button 精准接管 --- */
 header,
 #nsk-head {
     background: var(--bg-main-color) !important;
     border-bottom: 3px solid var(--ns-ink-frame) !important;
     box-shadow: 0 4px 0 var(--main-color), 0 7px 0 var(--ns-ink-frame) !important;
     backdrop-filter: none !important;
-    margin-bottom: 10px;
+    -webkit-backdrop-filter: none !important;
+    margin-bottom: 12px !important;
+    position: relative !important;
+    z-index: 30 !important;
 }
 
-.site-title .title-text {
+/* 接管全局 .meta-button 与 Pure 主按钮（干掉左上角原谅绿！） */
+:root body .meta-button,
+:root body .pure-button.pure-button-primary {
+    background: var(--main-color) !important;
+    background-color: var(--main-color) !important;
+    color: #ffffff !important;
+    border: 2px solid var(--ns-ink-frame) !important;
+    border-radius: 0 !important;
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    font-weight: 700 !important;
+    transition: transform 0.14s ease, background-color 0.14s ease !important;
+}
+
+:root body .meta-button:hover,
+:root body .meta-button:active {
+    background: var(--sub-color) !important;
+    background-color: var(--sub-color) !important;
+    color: #141212 !important;
+}
+
+:root body .meta-button svg {
+    color: currentColor !important;
+    fill: currentColor !important;
+}
+
+/* Logo 容器与内部文字：静态初始即刻呈现 P5 斜切立体红影，绝不挤压下沉 */
+#nsk-head .site-title,
+#nsk-head .site-title a,
+#nsk-head a.site-title {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    height: 100% !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+}
+
+#nsk-head .site-title img,
+#nsk-head .site-title svg {
+    width: 26px !important;
+    height: 26px !important;
+    display: block !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* 同时覆盖桌面与移动端的 Logo 文字节点 */
+#nsk-head .site-title .title-text,
+#nsk-head .site-title a span:first-of-type,
+#nsk-head .site-title strong {
+    display: inline-block !important;
     font-family: var(--ns-font-ui) !important;
     font-weight: 700 !important;
     font-size: 1.38rem !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
     color: var(--text-color) !important;
-    text-transform: uppercase;
-    display: inline-block;
-    transform: skewX(-10deg);
-    text-shadow: 2px 2px 0px var(--main-color);
+    background: none !important;
+    -webkit-text-fill-color: var(--text-color) !important;
+    transform: skewX(-10deg) !important;
+    text-shadow: 2px 2px 0px var(--main-color) !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-.site-title sup,
-.site-title small,
-.site-title span:not(.title-text) {
+/* Logo 右上角 beta 小字 */
+#nsk-head .site-title sup,
+#nsk-head .site-title small,
+#nsk-head .site-title a span:nth-of-type(2) {
     color: var(--main-color) !important;
     font-weight: 700 !important;
+    font-size: 0.7rem !important;
+    line-height: 1 !important;
+    transform: skewX(-10deg);
 }
 
+/* 桌面端主导航菜单 */
 .nav-menu li a {
     color: var(--text-color) !important;
     font-family: var(--ns-font-body) !important;
@@ -136,6 +200,7 @@ header,
     box-shadow: 3px 3px 0px var(--ns-ink-frame);
 }
 
+/* 桌面端顶栏搜索框与日夜切换开关 */
 #nsk-head .search-box {
     width: 162px !important;
     margin-right: 38px !important;
@@ -160,13 +225,16 @@ header,
 }
 
 .color-theme-switcher {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     margin-left: 6px !important;
-    padding: 4px !important;
+    padding: 4px 8px !important;
     color: var(--main-color) !important;
     z-index: 25 !important;
 }
 
-/* --- 4. 面板容器、左侧分类、右侧用户信息与快捷区 --- */
+/* --- 4. 面板容器、左侧分类、右侧个人卡与快捷功能区 --- */
 #nsk-body {
     background: transparent !important;
     border: none !important;
@@ -187,6 +255,15 @@ header,
     border-radius: 2px !important;
     box-shadow: var(--ns-shadow-hard) !important;
     color: var(--text-color) !important;
+}
+
+/* 锁死面板内装饰/齿轮 SVG 最大尺寸，防止设置页巨型白齿轮遮盖头像 */
+#nsk-body .nsk-panel svg:not(.CodeMirror svg),
+#nsk-body .glass-card svg:not(.CodeMirror svg),
+.user-head svg,
+div:has(> img[src*="/avatar/"]) svg {
+    max-width: 20px !important;
+    max-height: 20px !important;
 }
 
 #nsk-left-panel-container .nsk-panel {
@@ -267,13 +344,9 @@ header,
     border-left: 3px solid transparent !important;
 }
 
-#nsk-right-panel-container ul li a:hover,
-#nsk-right-panel-container a:hover {
-    color: var(--main-color) !important;
-}
-
 #nsk-right-panel-container ul li a:hover {
     background: var(--bg-sub-color) !important;
+    color: var(--main-color) !important;
     border-left: 4px solid var(--main-color) !important;
     transform: skewX(-6deg) translateX(4px) !important;
 }
@@ -287,13 +360,13 @@ header,
 :root body.dark-layout .btn.new-discussion,
 :root body #nsk-right-panel-container a.btn,
 :root body #nsk-right-panel-container .new-discussion {
-    display: flex !important;
+    display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     font-family: var(--ns-font-body) !important;
     font-weight: 700 !important;
-    font-size: 0.94rem !important;
-    letter-spacing: 0.06em !important;
+    font-size: 0.92rem !important;
+    letter-spacing: 0.05em !important;
     background: var(--main-color) !important;
     background-color: var(--main-color) !important;
     background-image: none !important;
@@ -301,9 +374,13 @@ header,
     border: 2px solid var(--ns-ink-frame) !important;
     border-radius: 0 !important;
     transform: skewX(-8deg);
-    box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
-    margin-bottom: 14px !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
     transition: transform 0.14s ease, background-color 0.14s ease !important;
+}
+
+:root body #nsk-right-panel-container .btn.new-discussion {
+    display: flex !important;
+    margin-bottom: 14px !important;
 }
 
 :root body .btn svg,
@@ -313,35 +390,33 @@ header,
 
 :root body .btn:hover,
 :root body .button-3:hover,
-:root body .btn.new-discussion:hover,
-:root body.dark-layout .btn.new-discussion:hover {
+:root body .btn.new-discussion:hover {
     background: var(--sub-color) !important;
     background-color: var(--sub-color) !important;
     color: #141212 !important;
     transform: skewX(-8deg) translate(-2px, -2px) !important;
 }
 
-:root body .btn:hover svg,
-:root body .btn.new-discussion:hover svg {
-    color: #141212 !important;
-}
-
 /* --- 6. 排序切换器 (.sorter) 与分页器 (.nsk-pager) --- */
 .post-list-controler {
     display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    min-height: 42px !important;
-    height: auto !important;
+    min-height: 40px !important;
     padding: 6px 12px !important;
     margin-bottom: 12px !important;
     border-bottom: 3px solid var(--main-color) !important;
-    overflow: visible !important;
+    position: relative !important;
+    z-index: 5 !important;
 }
 
 .post-list-controler .sorter {
     display: inline-flex !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
+    flex-shrink: 0 !important;
     gap: 6px !important;
     background: transparent !important;
     border: none !important;
@@ -351,6 +426,8 @@ header,
 :root body .post-list-controler .sorter a {
     display: inline-flex !important;
     align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
     height: 28px !important;
     padding: 0 12px !important;
     font-family: var(--ns-font-body) !important;
@@ -364,11 +441,6 @@ header,
     transition: all 0.14s ease !important;
 }
 
-:root body .post-list-controler .sorter a:hover {
-    border-color: var(--main-color) !important;
-    color: var(--main-color) !important;
-}
-
 :root body .post-list-controler .sorter a.selected,
 :root body .post-list-controler .sorter a.active {
     background: var(--main-color) !important;
@@ -379,9 +451,9 @@ header,
 
 .nsk-pager {
     display: inline-flex !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     gap: 4px !important;
-    overflow: visible !important;
     padding: 2px 0 !important;
 }
 
@@ -391,11 +463,12 @@ header,
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
+    white-space: nowrap !important;
     min-width: 26px !important;
     height: 26px !important;
     line-height: 1 !important;
     padding: 0 7px !important;
-    margin: 0 1px !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
     font-family: var(--ns-font-ui) !important;
     font-weight: 700 !important;
@@ -406,21 +479,12 @@ header,
     border-radius: 0 !important;
     transform: skewX(-8deg);
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-    transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease !important;
 }
 
 :root body .nsk-pager .pager-prev svg,
 :root body .nsk-pager .pager-next svg {
     color: var(--text-color) !important;
     fill: currentColor !important;
-}
-
-:root body .nsk-pager .pager-pos:hover,
-:root body .nsk-pager .pager-prev:hover,
-:root body .nsk-pager .pager-next:hover {
-    border-color: var(--main-color) !important;
-    color: var(--main-color) !important;
-    transform: skewX(-8deg) translateY(-1px);
 }
 
 :root body .nsk-pager .pager-cur,
@@ -430,12 +494,11 @@ header,
     color: #ffffff !important;
     border: 1.5px solid var(--ns-tarot-gold) !important;
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-    transform: skewX(-8deg) !important;
 }
 
 /* --- 7. 搜索弹窗 (.search-overlay) --- */
 .search-overlay {
-    background: rgba(10, 9, 12, 0.72) !important;
+    background: rgba(10, 9, 12, 0.75) !important;
     backdrop-filter: blur(3px) !important;
 }
 
@@ -455,8 +518,7 @@ header,
 
 .search-overlay .glass-tabs a,
 .search-overlay .glass-tabs div,
-.search-overlay .glass-tabs span,
-.search-overlay .tab-item {
+.search-overlay .glass-tabs span {
     color: var(--fade-color) !important;
     font-weight: 700 !important;
 }
@@ -470,8 +532,7 @@ header,
 
 .search-overlay .sub-nav a,
 .search-overlay .sub-nav span,
-.search-overlay .sub-nav button,
-.search-overlay .sub-nav div[class*="item"] {
+.search-overlay .sub-nav button {
     background: var(--bg-sub-color) !important;
     color: var(--text-color) !important;
     border: 1.5px solid var(--tabs-border) !important;
@@ -479,7 +540,6 @@ header,
     font-weight: 700 !important;
     transform: skewX(-8deg);
     box-shadow: 2px 2px 0px var(--ns-ink-frame);
-    transition: all 0.14s ease !important;
 }
 
 .search-overlay .sub-nav .active,
@@ -488,7 +548,6 @@ header,
     background: var(--main-color) !important;
     color: #ffffff !important;
     border-color: var(--ns-ink-frame) !important;
-    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
 }
 
 .search-overlay input {
@@ -498,17 +557,10 @@ header,
     border-radius: 0 !important;
 }
 
-.search-overlay input:focus {
-    border-color: var(--main-color) !important;
-    box-shadow: 3px 3px 0px var(--main-color) !important;
-    outline: none !important;
-}
-
 .search-overlay button,
 .search-overlay .search-btn,
 .search-overlay [type="submit"] {
     background: var(--main-color) !important;
-    background-color: var(--main-color) !important;
     color: #ffffff !important;
     border: 2px solid var(--ns-ink-frame) !important;
     border-radius: 0 !important;
@@ -582,7 +634,6 @@ header,
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.14s ease, background-color 0.14s ease !important;
 }
 
-/* 仅在支持鼠标悬停的桌面设备上触发斜移，避免触屏粘滞 */
 @media (hover: hover) {
     #nsk-body-left > ul.post-list > .post-list-item:hover {
         background: var(--ns-card-hover) !important;
@@ -625,12 +676,6 @@ header,
     font-weight: 600 !important;
 }
 
-.post-info .info-author a:hover,
-.post-info .info-last-commenter a:hover {
-    color: var(--main-color) !important;
-    opacity: 1;
-}
-
 .post-category {
     display: inline-block;
     font-family: var(--ns-font-body) !important;
@@ -645,7 +690,7 @@ header,
     box-shadow: 2px 2px 0px var(--ns-ink-frame);
 }
 
-/* --- 9. 塔罗黑金铭牌与星芒楼层号 --- */
+/* --- 9. 塔罗黑金铭牌、星芒楼层号与全尺寸头像框 --- */
 .nsk-badge,
 .role-tag,
 .nsk-content-meta-info .nsk-badge {
@@ -709,8 +754,17 @@ a.floor-link,
     transform: skewX(-12deg) scale(1.18) rotate(2deg) !important;
 }
 
-.floor-link:hover::before {
-    color: var(--ns-tarot-gold);
+.avatar img,
+img.avatar,
+.avatar-normal,
+.avatar-large,
+.avatar-small,
+img[class*="avatar"],
+img[src*="/avatar/"] {
+    border-radius: 2px !important;
+    border: 2px solid var(--ns-ink-frame) !important;
+    box-shadow: 3px 3px 0px var(--main-color) !important;
+    box-sizing: border-box !important;
 }
 
 .hover-user-card,
@@ -731,7 +785,7 @@ a.floor-link,
     box-shadow: 3px 3px 0px var(--main-color) !important;
 }
 
-/* --- 10. 帖子详情页正文与代码块 --- */
+/* --- 10. 帖子详情页正文、代码块与设置页抽屉无损换肤 --- */
 .nsk-post {
     background: var(--bg-main-color) !important;
     border: 2px solid var(--tabs-border) !important;
@@ -793,15 +847,7 @@ article blockquote,
     padding: 10px 16px !important;
 }
 
-.avatar img,
-img.avatar,
-.avatar-normal {
-    border-radius: 2px !important;
-    border: 2px solid var(--ns-ink-frame) !important;
-    box-shadow: 3px 3px 0px var(--main-color) !important;
-    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
-}
-
+/* 设置页 (/setting) 左侧折叠菜单：只换肤不改定位宽高，完美保留悬浮收起特性 */
 .user-setting-panel,
 .setting-panel {
     background: var(--bg-main-color) !important;
@@ -810,44 +856,69 @@ img.avatar,
     box-shadow: var(--ns-shadow-red) !important;
 }
 
+*:has(> a[href*="#extend"]),
+*:has(> li > a[href*="#extend"]),
+*:has(> a[href*="/setting#"]),
+*:has(> li > a[href*="/setting#"]) {
+    background: var(--bg-main-color) !important;
+    border-right: 3px solid var(--main-color) !important;
+    box-shadow: 4px 0 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+*:has(> a[href*="#extend"]) a,
+*:has(> li > a[href*="#extend"]) a,
+*:has(> a[href*="/setting#"]) a,
+*:has(> li > a[href*="/setting#"]) a {
+    color: var(--text-color) !important;
+    font-weight: 700 !important;
+}
+
+*:has(> a[href*="#extend"]) .active,
+*:has(> a[href*="#extend"]) [class*="active"],
+*:has(> li > a[href*="#extend"]) li.active a {
+    background: var(--main-color) !important;
+    color: #ffffff !important;
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+}
+
 footer {
     background: var(--bg-main-color) !important;
     border-top: 3px solid var(--ns-ink-frame) !important;
     color: var(--fade-color) !important;
 }
 
-/* --- 11. 移动端专属组件 (ul.mobile-nav / #left-slide-panel) 与窄屏自适应 --- */
+/* --- 11. 移动端专属导航 (.mobile-nav / #left-slide-panel) 与窄屏精修 --- */
+/* 恢复移动端分类栏样式并提升层级，彻底保障 100% 灵敏可点击 */
 .mobile-nav,
 body.light-layout .mobile-nav,
 body.dark-layout .mobile-nav {
+    position: relative !important;
+    z-index: 20 !important;
+    pointer-events: auto !important;
     background: var(--bg-main-color) !important;
-    border-top: 1px solid var(--tabs-border) !important;
-    border-bottom: 3px solid var(--main-color) !important;
-    box-shadow: 0 3px 0 var(--ns-ink-frame) !important;
-    padding: 4px 8px !important;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    scrollbar-width: none !important;
-    -webkit-overflow-scrolling: touch;
-}
-
-.mobile-nav::-webkit-scrollbar {
-    display: none !important;
+    border: 2px solid var(--tabs-border) !important;
+    border-left: 6px solid var(--main-color) !important;
+    border-radius: 0 !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+    padding: 6px 8px !important;
+    margin: 4px 6px 10px 6px !important;
 }
 
 .mobile-nav li {
     display: inline-block !important;
-    margin: 0 2px !important;
+    margin: 2px 3px !important;
+    pointer-events: auto !important;
 }
 
 .mobile-nav li a {
     display: inline-block !important;
-    padding: 4px 10px !important;
+    padding: 3px 9px !important;
     font-family: var(--ns-font-body) !important;
     font-weight: 700 !important;
-    font-size: 0.88rem !important;
+    font-size: 0.86rem !important;
     color: var(--text-color) !important;
     border-radius: 0 !important;
+    pointer-events: auto !important;
 }
 
 .mobile-nav li.active a,
@@ -860,17 +931,15 @@ body.dark-layout .mobile-nav {
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
 }
 
+/* 左上角 .meta-button 呼出的全高侧边抽屉 (#left-slide-panel) */
 #left-slide-panel,
 body.light-layout #left-slide-panel,
-body.dark-layout #left-slide-panel,
-.slide-panel,
-.mobile-drawer {
+body.dark-layout #left-slide-panel {
     background: var(--bg-main-color) !important;
     color: var(--text-color) !important;
     border-right: 4px solid var(--main-color) !important;
     box-shadow: 6px 0 0 var(--ns-ink-frame), 12px 0 28px rgba(0, 0, 0, 0.5) !important;
     backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
 }
 
 #left-slide-panel .nsk-panel,
@@ -889,36 +958,6 @@ body.dark-layout #left-slide-panel,
     color: var(--main-color) !important;
 }
 
-#left-slide-panel h4 {
-    display: inline-block !important;
-    background: var(--main-color) !important;
-    color: #ffffff !important;
-    padding: 3px 12px !important;
-    margin: 8px 10px !important;
-    border: 2px solid var(--ns-ink-frame) !important;
-    transform: skewX(-8deg);
-    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
-}
-
-#left-slide-panel ul li a,
-#left-slide-panel .category-list a {
-    display: flex !important;
-    align-items: center !important;
-    padding: 8px 14px !important;
-    margin: 3px 8px !important;
-    border-left: 3px solid transparent !important;
-}
-
-#left-slide-panel ul li.active a,
-#left-slide-panel ul li a.router-link-active,
-#left-slide-panel .category-list a.router-link-active {
-    background: var(--main-color) !important;
-    color: #ffffff !important;
-    border-left: 4px solid var(--sub-color) !important;
-    transform: skewX(-8deg);
-    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-}
-
 @media screen and (max-width: 768px) {
     html,
     body {
@@ -927,6 +966,108 @@ body.dark-layout #left-slide-panel,
         background-attachment: scroll !important;
     }
 
+    /* 显式隐藏桌面端导航与长搜索框，严禁产生透明溢出遮挡层 */
+    #nsk-head .nav-menu,
+    #nsk-head .search-box {
+        display: none !important;
+    }
+
+    /* 移动端 Header：50px 标准高度 + 全员垂直水平中轴对齐 */
+    header,
+    #nsk-head {
+        height: 50px !important;
+        min-height: 50px !important;
+        padding: 0 !important;
+        margin-bottom: 8px !important;
+        box-shadow: 0 3px 0 var(--main-color), 0 5px 0 var(--ns-ink-frame) !important;
+    }
+
+    #nsk-head > .nsk-container,
+    #nsk-head > div {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: 47px !important;
+        width: 100% !important;
+        padding: 0 8px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 左上角汉堡按钮 (.meta-button)：独立悬空 P5 斜切战术方块，垂直居中 */
+    :root body #nsk-head .meta-button {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 34px !important;
+        padding: 0 !important;
+        margin: 0 8px 0 2px !important;
+        line-height: 1 !important;
+        transform: skewX(-8deg) !important;
+        box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    }
+
+    /* Logo 区域居中舒展，不贴底边 */
+    #nsk-head .site-title {
+        height: 47px !important;
+        margin-right: auto !important;
+        padding: 0 4px !important;
+    }
+
+    #nsk-head .site-title img,
+    #nsk-head .site-title svg {
+        width: 23px !important;
+        height: 23px !important;
+    }
+
+    #nsk-head .site-title .title-text,
+    #nsk-head .site-title a span:first-of-type,
+    #nsk-head .site-title strong {
+        font-size: 1.18rem !important;
+    }
+
+    /* 右侧工具栏容器及按钮（🔔 / 🔍 / 🌙 / ➕）：清除原生参差竖线与行高偏移，全员 36px 等高居中 */
+    #nsk-head ul:not(.nav-menu),
+    #nsk-head ul:not(.nav-menu) > li {
+        display: inline-flex !important;
+        align-items: center !important;
+        height: 47px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+
+    #nsk-head a:not([href="/"]):not(.site-title),
+    #nsk-head .color-theme-switcher,
+    #nsk-head span[class*="btn"],
+    #nsk-head div[class*="btn"]:not(.meta-button) {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        padding: 0 7px !important;
+        margin: 0 1px !important;
+        line-height: 1 !important;
+        border: none !important;
+        border-radius: 2px !important;
+        box-sizing: border-box !important;
+        vertical-align: middle !important;
+    }
+
+    #nsk-head svg {
+        width: 18px !important;
+        height: 18px !important;
+        margin: 0 !important;
+        display: block !important;
+        vertical-align: middle !important;
+    }
+
+    /* 主容器边距 */
     .nsk-container,
     #nsk-frame,
     #nsk-body,
@@ -935,74 +1076,54 @@ body.dark-layout #left-slide-panel,
         max-width: 100vw !important;
         padding-left: 6px !important;
         padding-right: 6px !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
         box-sizing: border-box !important;
     }
 
-    header,
-    #nsk-head {
-        padding: 0 8px !important;
-        margin-bottom: 6px !important;
-        box-shadow: 0 3px 0 var(--main-color), 0 5px 0 var(--ns-ink-frame) !important;
-    }
-
-    .site-title .title-text {
-        font-size: 1.15rem !important;
-        transform: skewX(-8deg);
-    }
-
-    #nsk-head .search-box {
-        width: auto !important;
-        max-width: 118px !important;
-        margin-right: 6px !important;
-        flex: 0 1 auto !important;
-    }
-
-    #nsk-head .search-box #search-site2 {
-        height: 28px !important;
-        padding: 2px 24px 2px 8px !important;
-        font-size: 12px !important;
-        transform: skewX(-4deg);
-        box-shadow: 1.5px 1.5px 0px var(--ns-ink-frame) !important;
-    }
-
-    .color-theme-switcher {
-        margin-left: 2px !important;
-        padding: 4px !important;
-    }
-
+    /* 核心修复：移动端「新评论 | 新帖子」与右侧翻页器严格保持同一行，绝不折行！ */
     .post-list-controler {
-        flex-wrap: wrap !important;
-        gap: 8px !important;
-        padding: 8px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        min-height: 36px !important;
+        padding: 5px 6px !important;
         margin-bottom: 8px !important;
         box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
     }
 
-    :root body .post-list-controler .sorter a {
-        height: 26px !important;
-        padding: 0 9px !important;
-        font-size: 0.8rem !important;
-        transform: skewX(-6deg);
+    .post-list-controler .sorter {
+        gap: 3px !important;
+        flex-shrink: 0 !important;
     }
 
-    .nsk-pager {
-        flex-wrap: wrap !important;
-        gap: 3px !important;
+    :root body .post-list-controler .sorter a {
+        height: 24px !important;
+        padding: 0 7px !important;
+        font-size: 0.75rem !important;
+        transform: skewX(-6deg) !important;
+        box-shadow: 1.5px 1.5px 0px var(--ns-ink-frame) !important;
+    }
+
+    .post-list-controler .nsk-pager {
+        gap: 2px !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 1 !important;
     }
 
     :root body .nsk-pager .pager-pos,
     :root body .nsk-pager .pager-prev,
     :root body .nsk-pager .pager-next {
-        min-width: 24px !important;
+        min-width: 20px !important;
         height: 24px !important;
-        padding: 0 5px !important;
-        font-size: 0.82rem !important;
-        transform: skewX(-5deg);
-        box-shadow: 1.5px 1.5px 0px var(--ns-ink-frame) !important;
+        padding: 0 4px !important;
+        font-size: 0.76rem !important;
+        transform: skewX(-5deg) !important;
+        box-shadow: 1px 1px 0px var(--ns-ink-frame) !important;
     }
 
+    /* 列表卡片与正文紧凑适配 */
     .topic-carousel-wrapper {
         border-left-width: 6px !important;
         margin-bottom: 8px !important;
@@ -1016,11 +1137,6 @@ body.dark-layout #left-slide-panel,
         border-width: 1.5px !important;
         border-left: 4px solid var(--tabs-border) !important;
         box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-    }
-
-    #nsk-body-left > ul.post-list > .post-list-item:active {
-        border-left: 6px solid var(--main-color) !important;
-        box-shadow: 2px 2px 0px var(--main-color) !important;
     }
 
     .post-title a {
@@ -1038,15 +1154,6 @@ body.dark-layout #left-slide-panel,
         padding: 1px 6px !important;
         font-size: 0.7rem !important;
         transform: skewX(-8deg);
-        box-shadow: 1.5px 1.5px 0px var(--ns-ink-frame) !important;
-    }
-
-    .avatar img,
-    img.avatar,
-    .avatar-normal {
-        width: 36px !important;
-        height: 36px !important;
-        box-shadow: 2px 2px 0px var(--main-color) !important;
     }
 
     .nsk-post,
@@ -1055,346 +1162,12 @@ body.dark-layout #left-slide-panel,
         box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
     }
 
-    article,
-    .post-content {
-        font-size: 0.94rem !important;
-        line-height: 1.72 !important;
-        overflow-x: hidden !important;
-    }
-
-    article img,
-    .post-content img {
-        max-width: 100% !important;
-        height: auto !important;
-    }
-
     article pre,
     .post-content pre {
         padding: 10px !important;
         font-size: 0.8rem !important;
         max-width: 100% !important;
         overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .floor-link,
-    a.floor-link {
-        font-size: 0.8rem !important;
-        padding: 2px 7px 2px 6px !important;
-        transform: skewX(-8deg);
-        box-shadow: 2px 2px 0px var(--main-color) !important;
-    }
-
-    .nsk-badge,
-    .role-tag {
-        font-size: 0.68rem !important;
-        padding: 1px 6px !important;
-        margin: 0 2px !important;
-        transform: skewX(-8deg);
-    }
-
-    .search-overlay .glass-card {
-        width: 94vw !important;
-        max-width: 94vw !important;
-        margin: 12px auto !important;
-        padding: 12px !important;
-        box-sizing: border-box !important;
-        box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
-    }
-
-    .search-overlay input,
-    .user-setting-panel input,
-    .user-setting-panel textarea,
-    textarea {
-        font-size: 16px !important;
-    }
-
-    .search-overlay .sub-nav {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-    }
-
-    .hover-user-card,
-    .user-card,
-    .msc-content {
-        max-width: 92vw !important;
-        box-sizing: border-box !important;
-        box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
-    }
-
-    .mobile-fab,
-    .fab-btn,
-    .back-to-top {
-        background: var(--main-color) !important;
-        color: #ffffff !important;
-        border: 2px solid var(--ns-ink-frame) !important;
-        border-radius: 2px !important;
-        box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
-    }
-}
-
-@media screen and (max-width: 420px) {
-    #nsk-head .search-box {
-        max-width: 92px !important;
-        margin-right: 4px !important;
-    }
-
-    .post-list-controler .sorter {
-        width: 100% !important;
-        justify-content: flex-start !important;
-    }
-
-    .post-list-controler .nsk-pager {
-        width: 100% !important;
-        justify-content: flex-end !important;
-    }
-}
-
-/* ==========================================================================
-   NodeSeek × Persona 5 - V5.4 移动端 Header 统一栅格对齐 & 常驻 P5 视觉补丁
-   (请用本段完全替换之前的 V5.3 补丁部分)
-   ========================================================================== */
-
-/* --- 1. 全尺寸头像边框 & 限制异常大齿轮 SVG --- */
-.avatar img,
-img.avatar,
-.avatar-normal,
-.avatar-large,
-.avatar-small,
-img[class*="avatar"],
-img[src*="/avatar/"] {
-    border-radius: 2px !important;
-    border: 2px solid var(--ns-ink-frame) !important;
-    box-shadow: 3px 3px 0px var(--main-color) !important;
-    box-sizing: border-box !important;
-}
-
-#nsk-body .nsk-panel svg,
-#nsk-body .glass-card svg,
-.user-head svg,
-div:has(> img[src*="/avatar/"]) svg,
-div:has(> .avatar-large) svg {
-    width: 20px !important;
-    height: 20px !important;
-    max-width: 20px !important;
-    max-height: 20px !important;
-}
-
-/* --- 2. 设置页 (/setting) 左侧折叠抽屉菜单：无损换肤，保留原生收起特性 --- */
-*:has(> a[href*="#extend"]),
-*:has(> li > a[href*="#extend"]),
-*:has(> a[href*="/setting#"]),
-*:has(> li > a[href*="/setting#"]) {
-    background: var(--bg-main-color) !important;
-    border-right: 3px solid var(--main-color) !important;
-    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.35) !important;
-}
-
-a[href*="#extend"],
-a[href*="/setting#"],
-*:has(> a[href*="#extend"]) a,
-*:has(> li > a[href*="#extend"]) a {
-    color: var(--text-color) !important;
-    font-weight: 700 !important;
-}
-
-a[href*="#extend"].active,
-a[href*="#extend"].selected,
-a[href*="#extend"].router-link-active,
-a[href*="/setting#"].active,
-a[href*="/setting#"].selected,
-a[href*="/setting#"].router-link-active,
-*:has(> a[href*="#extend"]) .active,
-*:has(> a[href*="#extend"]) [class*="active"],
-*:has(> li > a[href*="#extend"]) li.active a {
-    background: var(--main-color) !important;
-    color: #ffffff !important;
-    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-}
-
-/* --- 3. 移动端窄屏精准重构 (<= 768px) --- */
-@media screen and (max-width: 768px) {
-    html,
-    body {
-        overflow-x: hidden !important;
-        max-width: 100vw !important;
-        background-attachment: scroll !important;
-    }
-
-    /* 3.1 锁死 #nsk-head 顶栏总高 46px，内部主行设为严格单行 Flex 居中 */
-    header,
-    #nsk-head {
-        height: 46px !important;
-        min-height: 46px !important;
-        margin-bottom: 8px !important;
-        padding: 0 !important;
-        border-bottom: 2px solid var(--ns-ink-frame) !important;
-        box-shadow: 0 3px 0 var(--main-color), 0 5px 0 var(--ns-ink-frame) !important;
-    }
-
-    #nsk-head > .nsk-container,
-    #nsk-head > div {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: stretch !important;
-        justify-content: space-between !important;
-        height: 44px !important;
-        width: 100% !important;
-        max-width: 100vw !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-    }
-
-    /* 隐藏桌面端搜索输入框容器 */
-    #nsk-head .search-box {
-        display: none !important;
-    }
-
-    /* 统一顶栏内所有直接子项与右侧图标容器为 100% 等高 Flex 居中，彻底消除上下错位！ */
-    #nsk-head > div > *,
-    #nsk-head .nav-menu,
-    #nsk-head .right-menu,
-    #nsk-head [class*="right"],
-    #nsk-head [class*="action"],
-    #nsk-head [class*="tool"] {
-        display: inline-flex !important;
-        align-items: center !important;
-        height: 44px !important;
-        margin: 0 !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-        box-sizing: border-box !important;
-    }
-
-    /* 左上角汉堡菜单按钮：静态直接常驻 P5 怪盗红底 + 满高 44x44 方块（彻底干掉原谅绿！） */
-    #nsk-head > div > *:first-child:not(a),
-    #nsk-head [style*="#"],
-    #nsk-head [class*="menu"]:first-child,
-    #nsk-head .show-panel-btn,
-    #nsk-head .drawer-trigger {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 44px !important;
-        min-width: 44px !important;
-        height: 44px !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: var(--main-color) !important;
-        background-color: var(--main-color) !important;
-        color: #ffffff !important;
-        border: none !important;
-        border-right: 2px solid var(--ns-ink-frame) !important;
-    }
-
-    /* 解决 Logo 初始被挤压、点击才显现样式的问题：静态常驻 P5 红影斜切铭牌 + 垂直居中 */
-    #nsk-head a.site-title,
-    #nsk-head .site-title,
-    #nsk-head a[href="/"] {
-        display: inline-flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 6px !important;
-        height: 44px !important;
-        line-height: 44px !important;
-        padding: 0 10px !important;
-        margin: 0 auto 0 0 !important;
-        white-space: nowrap !important;
-        background: transparent !important;
-        transform: none !important;
-        box-shadow: none !important;
-    }
-
-    /* Logo 图标与文字各自独立垂直居中，文字静态常驻 P5 红黑立体斜切特效 */
-    #nsk-head a[href="/"] svg,
-    #nsk-head a[href="/"] img,
-    #nsk-head .site-title svg {
-        width: 24px !important;
-        height: 24px !important;
-        margin: 0 !important;
-        flex-shrink: 0 !important;
-    }
-
-    #nsk-head .site-title .title-text,
-    #nsk-head a[href="/"] strong,
-    #nsk-head a[href="/"] span {
-        display: inline-block !important;
-        font-family: var(--ns-font-ui) !important;
-        font-weight: 700 !important;
-        font-size: 1.18rem !important;
-        line-height: 1.1 !important;
-        letter-spacing: 0.03em !important;
-        color: var(--text-color) !important;
-        transform: skewX(-10deg) !important;
-        text-shadow: 2px 2px 0px var(--main-color) !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    /* 右侧四个工具图标（🔔、🔍、🌙、➕）：统一 40px 宽 × 44px 满高单元格，月亮不再被挤成细缝！ */
-    #nsk-head a:not([href="/"]),
-    #nsk-head .color-theme-switcher,
-    #nsk-head button:not(:first-child) {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 40px !important;
-        min-width: 40px !important;
-        height: 44px !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        line-height: 1 !important;
-        border-left: 1px solid var(--tabs-border) !important;
-        box-sizing: border-box !important;
-        vertical-align: middle !important;
-    }
-
-    /* 统一右侧所有图标 SVG 尺寸为 18x18 并绝对居中，消除月亮偏上、加号偏下问题 */
-    #nsk-head a:not([href="/"]) svg,
-    #nsk-head .color-theme-switcher svg,
-    #nsk-head button svg {
-        width: 18px !important;
-        height: 18px !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        display: block !important;
-    }
-
-    /* 3.2 修复截图中顶栏下方的移动端版块导航（全部 日常 技术... 推广 DF）：改为 P5 硬边红底条 */
-    #nsk-body-left > .nsk-panel:first-child,
-    .mobile-category,
-    div:has(> a[href="/categories/"]) {
-        border-radius: 2px !important;
-        border: 2px solid var(--tabs-border) !important;
-    }
-
-    /* 3.3 移动端主体间距与弹窗防溢出 */
-    .nsk-container,
-    #nsk-frame,
-    #nsk-body,
-    #nsk-body-left {
-        width: 100% !important;
-        max-width: 100vw !important;
-        padding-left: 6px !important;
-        padding-right: 6px !important;
-        box-sizing: border-box !important;
-    }
-
-    .post-list-controler {
-        flex-wrap: wrap !important;
-        gap: 8px !important;
-        padding: 8px !important;
-    }
-
-    #nsk-body-left > ul.post-list > .post-list-item {
-        padding: 10px 11px !important;
-        margin-bottom: 8px !important;
-        box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
     }
 
     .search-overlay .glass-card,
