@@ -901,29 +901,97 @@ body.dark-layout .mobile-nav {
 }
 
 #left-slide-panel,
+/* === 修复 .meta-button 展开的侧边栏在白天模式下残留白字问题 === */
+#left-slide-panel,
 body.light-layout #left-slide-panel,
-body.dark-layout #left-slide-panel {
+body.dark-layout #left-slide-panel,
+.mobile-panel,
+.slide-panel,
+aside[class*="slide"],
+div[class*="slide-panel"] {
     background: var(--bg-main-color) !important;
+    background-color: var(--bg-main-color) !important;
     color: var(--text-color) !important;
     border-right: 4px solid var(--main-color) !important;
     box-shadow: 6px 0 0 var(--ns-ink-frame), 12px 0 28px rgba(0, 0, 0, 0.5) !important;
     backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 
+/* 清空抽屉内部子面板的残留深色/透明背景 */
 #left-slide-panel .nsk-panel,
 #left-slide-panel .glass-card,
-#left-slide-panel div {
+#left-slide-panel div,
+#left-slide-panel ul,
+#left-slide-panel li {
     background-color: transparent !important;
     box-shadow: none !important;
 }
 
-#left-slide-panel a {
+/* 强制接管用户卡片下方所有层级的文字颜色（a / span / li / p / strong），彻底消灭白天白字！ */
+#left-slide-panel *:not(.btn):not(.nsk-badge):not(.post-category),
+body.light-layout #left-slide-panel *:not(.btn):not(.nsk-badge):not(.post-category) {
     color: var(--text-color) !important;
-    font-weight: 600 !important;
 }
 
+/* 抽屉内菜单链接排版与悬停/激活态 P5 红底白字反转 */
+#left-slide-panel ul li a,
+#left-slide-panel .category-list a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 7px 14px !important;
+    margin: 3px 8px !important;
+    font-weight: 700 !important;
+    border-left: 3px solid transparent !important;
+    transition: background-color 0.14s ease, transform 0.14s ease !important;
+}
+
+#left-slide-panel ul li.active a,
+#left-slide-panel ul li a:active,
+#left-slide-panel ul li a.router-link-active,
+#left-slide-panel .category-list a.router-link-active {
+    background: var(--main-color) !important;
+    background-color: var(--main-color) !important;
+    color: #ffffff !important;
+    border-left: 4px solid var(--sub-color) !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+}
+
+/* 确保激活项内部的 span 和图标反转为纯白 */
+#left-slide-panel ul li.active a *,
+#left-slide-panel ul li a.router-link-active * {
+    color: #ffffff !important;
+}
+
+/* 抽屉内小标题（如“快捷功能区”或分组标题）P5 红底斜切铭牌化 */
+#left-slide-panel h3,
+#left-slide-panel h4,
+#left-slide-panel .panel-title {
+    display: inline-block !important;
+    background: var(--main-color) !important;
+    color: #ffffff !important;
+    padding: 3px 12px !important;
+    margin: 10px 0 6px 12px !important;
+    border: 2px solid var(--ns-ink-frame) !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+}
+
+#left-slide-panel h3 *,
+#left-slide-panel h4 * {
+    color: #ffffff !important;
+}
+
+/* 抽屉内所有小图标统一怪盗红点缀 */
 #left-slide-panel svg {
     color: var(--main-color) !important;
+}
+
+/* 抽屉内的「+ 发帖」按钮保持红底白字 */
+#left-slide-panel .btn,
+#left-slide-panel .btn * {
+    color: #ffffff !important;
 }
 
 @media screen and (max-width: 768px) {
