@@ -1,6 +1,6 @@
 /* ==========================================================================
-   NodeSeek × Persona 5 Theme V6.0 (Desktop + Mobile 全端纯净定稿版)
-   精准命中 .meta-button | 修复分类栏点击遮挡 | 手机排序与翻页严格同行 | 顶栏等高重构
+   NodeSeek × Persona 5 Theme V6.1 (PC / Mobile 顶栏物理隔离定稿版)
+   修复顶栏空白消失 | 桌面与移动 Header 样式解耦 | 原生等高工具栏 | 排序翻页同行
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap");
@@ -88,150 +88,125 @@ body::after {
     display: none !important;
 }
 
-/* --- 3. 顶栏 (#nsk-head)、Logo 常驻特效与 .meta-button 精准接管 --- */
+/* --- 3. 顶栏 (#nsk-head)：全端通用基础换肤（不破坏原生定位与盒模型） --- */
 header,
 #nsk-head {
     background: var(--bg-main-color) !important;
-    border-bottom: 3px solid var(--ns-ink-frame) !important;
-    box-shadow: 0 4px 0 var(--main-color), 0 7px 0 var(--ns-ink-frame) !important;
+    border-bottom: 1px solid var(--ns-ink-frame) !important;
+    box-shadow: 0 3px 0 var(--main-color), 0 6px 0 var(--ns-ink-frame) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    margin-bottom: 12px !important;
-    position: relative !important;
-    z-index: 30 !important;
 }
 
-/* 接管全局 .meta-button 与 Pure 主按钮（干掉左上角原谅绿！） */
+/* 左上角汉堡菜单按钮 (.meta-button) 原地换肤怪盗红，不改动原生宽高对齐 */
 :root body .meta-button,
-:root body .pure-button.pure-button-primary {
+:root body #nsk-head .meta-button {
     background: var(--main-color) !important;
     background-color: var(--main-color) !important;
     color: #ffffff !important;
-    border: 2px solid var(--ns-ink-frame) !important;
-    border-radius: 0 !important;
-    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-    font-weight: 700 !important;
-    transition: transform 0.14s ease, background-color 0.14s ease !important;
-}
-
-:root body .meta-button:hover,
-:root body .meta-button:active {
-    background: var(--sub-color) !important;
-    background-color: var(--sub-color) !important;
-    color: #141212 !important;
+    border-right: 2px solid var(--ns-ink-frame) !important;
 }
 
 :root body .meta-button svg {
-    color: currentColor !important;
-    fill: currentColor !important;
+    color: #ffffff !important;
+    fill: #ffffff !important;
 }
 
-/* Logo 容器与内部文字：静态初始即刻呈现 P5 斜切立体红影，绝不挤压下沉 */
+/* 日夜切换按钮仅改颜色，不覆盖移动端原生单元格内边距 */
+.color-theme-switcher {
+    color: var(--main-color) !important;
+}
+
+/* Logo 全端初始常驻 P5 立体红影风格（无需点击即刻生效，单行不折行） */
 #nsk-head .site-title,
 #nsk-head .site-title a,
-#nsk-head a.site-title {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 7px !important;
-    height: 100% !important;
-    line-height: 1 !important;
+#nsk-head a[href="/"] {
     white-space: nowrap !important;
     text-decoration: none !important;
 }
 
-#nsk-head .site-title img,
-#nsk-head .site-title svg {
-    width: 26px !important;
-    height: 26px !important;
-    display: block !important;
-    margin: 0 !important;
-    flex-shrink: 0 !important;
-}
-
-/* 同时覆盖桌面与移动端的 Logo 文字节点 */
 #nsk-head .site-title .title-text,
-#nsk-head .site-title a span:first-of-type,
-#nsk-head .site-title strong {
-    display: inline-block !important;
+#nsk-head .site-title span,
+#nsk-head .site-title strong,
+#nsk-head a[href="/"] span {
     font-family: var(--ns-font-ui) !important;
     font-weight: 700 !important;
-    font-size: 1.38rem !important;
-    line-height: 1.05 !important;
     letter-spacing: 0.04em !important;
-    text-transform: uppercase !important;
     color: var(--text-color) !important;
-    background: none !important;
-    -webkit-text-fill-color: var(--text-color) !important;
-    transform: skewX(-10deg) !important;
     text-shadow: 2px 2px 0px var(--main-color) !important;
-    margin: 0 !important;
-    padding: 0 !important;
 }
 
-/* Logo 右上角 beta 小字 */
 #nsk-head .site-title sup,
-#nsk-head .site-title small,
-#nsk-head .site-title a span:nth-of-type(2) {
+#nsk-head .site-title small {
     color: var(--main-color) !important;
     font-weight: 700 !important;
-    font-size: 0.7rem !important;
-    line-height: 1 !important;
-    transform: skewX(-10deg);
+    text-shadow: none !important;
 }
 
-/* 桌面端主导航菜单 */
-.nav-menu li a {
-    color: var(--text-color) !important;
-    font-family: var(--ns-font-body) !important;
-    font-weight: 700 !important;
-    font-size: 0.94rem !important;
-    padding: 4px 11px !important;
-    margin: 0 2px !important;
-    display: inline-block;
-    transition: transform 0.15s ease, background-color 0.14s ease, color 0.14s ease !important;
-}
+/* 仅在桌面端 (>= 769px) 启用导航斜切悬停块与长搜索框边距，彻底杜绝污染移动端顶栏！ */
+@media screen and (min-width: 769px) {
+    header,
+    #nsk-head {
+        border-bottom: 3px solid var(--ns-ink-frame) !important;
+        box-shadow: 0 4px 0 var(--main-color), 0 7px 0 var(--ns-ink-frame) !important;
+        margin-bottom: 10px;
+    }
 
-.nav-menu li a:hover,
-.nav-menu li.active a,
-.nav-menu li a.router-link-active {
-    background: var(--main-color) !important;
-    color: #ffffff !important;
-    transform: skewX(-10deg) translateY(-1px);
-    box-shadow: 3px 3px 0px var(--ns-ink-frame);
-}
+    #nsk-head .site-title .title-text {
+        font-size: 1.38rem !important;
+        text-transform: uppercase;
+        display: inline-block;
+        transform: skewX(-10deg);
+    }
 
-/* 桌面端顶栏搜索框与日夜切换开关 */
-#nsk-head .search-box {
-    width: 162px !important;
-    margin-right: 38px !important;
-    position: relative !important;
-    display: inline-flex !important;
-    align-items: center !important;
-}
+    .nav-menu li a {
+        color: var(--text-color) !important;
+        font-family: var(--ns-font-body) !important;
+        font-weight: 700 !important;
+        font-size: 0.94rem !important;
+        padding: 4px 11px !important;
+        margin: 0 2px !important;
+        display: inline-block;
+        transition: transform 0.15s ease, background-color 0.14s ease, color 0.14s ease !important;
+    }
 
-#nsk-head .search-box #search-site2 {
-    width: 100% !important;
-    box-sizing: border-box !important;
-    padding: 4px 28px 4px 10px !important;
-    background: var(--ns-code-bg) !important;
-    border: 2px solid var(--tabs-border) !important;
-    color: var(--text-color) !important;
-    border-radius: 0 !important;
-    height: 30px !important;
-    font-family: var(--ns-font-body) !important;
-    font-size: 0.84rem !important;
-    transform: skewX(-6deg);
-    box-shadow: 2px 2px 0px var(--ns-ink-frame);
-}
+    .nav-menu li a:hover,
+    .nav-menu li.active a,
+    .nav-menu li a.router-link-active {
+        background: var(--main-color) !important;
+        color: #ffffff !important;
+        transform: skewX(-10deg) translateY(-1px);
+        box-shadow: 3px 3px 0px var(--ns-ink-frame);
+    }
 
-.color-theme-switcher {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-left: 6px !important;
-    padding: 4px 8px !important;
-    color: var(--main-color) !important;
-    z-index: 25 !important;
+    #nsk-head .search-box {
+        width: 162px !important;
+        margin-right: 38px !important;
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+    #nsk-head .search-box #search-site2 {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 4px 28px 4px 10px !important;
+        background: var(--ns-code-bg) !important;
+        border: 2px solid var(--tabs-border) !important;
+        color: var(--text-color) !important;
+        border-radius: 0 !important;
+        height: 30px !important;
+        font-family: var(--ns-font-body) !important;
+        font-size: 0.84rem !important;
+        transform: skewX(-6deg);
+        box-shadow: 2px 2px 0px var(--ns-ink-frame);
+    }
+
+    .color-theme-switcher {
+        margin-left: 6px !important;
+        padding: 4px !important;
+        z-index: 25 !important;
+    }
 }
 
 /* --- 4. 面板容器、左侧分类、右侧个人卡与快捷功能区 --- */
@@ -408,8 +383,6 @@ div:has(> img[src*="/avatar/"]) svg {
     padding: 6px 12px !important;
     margin-bottom: 12px !important;
     border-bottom: 3px solid var(--main-color) !important;
-    position: relative !important;
-    z-index: 5 !important;
 }
 
 .post-list-controler .sorter {
@@ -847,7 +820,6 @@ article blockquote,
     padding: 10px 16px !important;
 }
 
-/* 设置页 (/setting) 左侧折叠菜单：只换肤不改定位宽高，完美保留悬浮收起特性 */
 .user-setting-panel,
 .setting-panel {
     background: var(--bg-main-color) !important;
@@ -887,13 +859,12 @@ footer {
     color: var(--fade-color) !important;
 }
 
-/* --- 11. 移动端专属导航 (.mobile-nav / #left-slide-panel) 与窄屏精修 --- */
-/* 恢复移动端分类栏样式并提升层级，彻底保障 100% 灵敏可点击 */
+/* --- 11. 移动端专属导航 (.mobile-nav / #left-slide-panel) 与窄屏自适应 --- */
 .mobile-nav,
 body.light-layout .mobile-nav,
 body.dark-layout .mobile-nav {
     position: relative !important;
-    z-index: 20 !important;
+    z-index: 10 !important;
     pointer-events: auto !important;
     background: var(--bg-main-color) !important;
     border: 2px solid var(--tabs-border) !important;
@@ -901,13 +872,12 @@ body.dark-layout .mobile-nav {
     border-radius: 0 !important;
     box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
     padding: 6px 8px !important;
-    margin: 4px 6px 10px 6px !important;
+    margin: 8px 6px 10px 6px !important;
 }
 
 .mobile-nav li {
     display: inline-block !important;
     margin: 2px 3px !important;
-    pointer-events: auto !important;
 }
 
 .mobile-nav li a {
@@ -918,7 +888,6 @@ body.dark-layout .mobile-nav {
     font-size: 0.86rem !important;
     color: var(--text-color) !important;
     border-radius: 0 !important;
-    pointer-events: auto !important;
 }
 
 .mobile-nav li.active a,
@@ -931,7 +900,6 @@ body.dark-layout .mobile-nav {
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
 }
 
-/* 左上角 .meta-button 呼出的全高侧边抽屉 (#left-slide-panel) */
 #left-slide-panel,
 body.light-layout #left-slide-panel,
 body.dark-layout #left-slide-panel {
@@ -966,120 +934,28 @@ body.dark-layout #left-slide-panel {
         background-attachment: scroll !important;
     }
 
-    /* 显式隐藏桌面端导航与长搜索框，严禁产生透明溢出遮挡层 */
-    #nsk-head .nav-menu,
+    /* 仅隐藏桌面端长条搜索输入框，绝不触碰 .nav-menu 与原生顶栏网格结构！ */
     #nsk-head .search-box {
         display: none !important;
     }
 
-    /* 移动端 Header：50px 标准高度 + 全员垂直水平中轴对齐 */
-    header,
-    #nsk-head {
-        height: 50px !important;
-        min-height: 50px !important;
-        padding: 0 !important;
-        margin-bottom: 8px !important;
-        box-shadow: 0 3px 0 var(--main-color), 0 5px 0 var(--ns-ink-frame) !important;
-    }
-
-    #nsk-head > .nsk-container,
-    #nsk-head > div {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        height: 47px !important;
-        width: 100% !important;
-        padding: 0 8px !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-    }
-
-    /* 左上角汉堡按钮 (.meta-button)：独立悬空 P5 斜切战术方块，垂直居中 */
-    :root body #nsk-head .meta-button {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 36px !important;
-        min-width: 36px !important;
-        height: 34px !important;
-        padding: 0 !important;
-        margin: 0 8px 0 2px !important;
-        line-height: 1 !important;
-        transform: skewX(-8deg) !important;
-        box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
-    }
-
-    /* Logo 区域居中舒展，不贴底边 */
-    #nsk-head .site-title {
-        height: 47px !important;
-        margin-right: auto !important;
-        padding: 0 4px !important;
-    }
-
-    #nsk-head .site-title img,
-    #nsk-head .site-title svg {
-        width: 23px !important;
-        height: 23px !important;
-    }
-
-    #nsk-head .site-title .title-text,
-    #nsk-head .site-title a span:first-of-type,
-    #nsk-head .site-title strong {
-        font-size: 1.18rem !important;
-    }
-
-    /* 右侧工具栏容器及按钮（🔔 / 🔍 / 🌙 / ➕）：清除原生参差竖线与行高偏移，全员 36px 等高居中 */
-    #nsk-head ul:not(.nav-menu),
-    #nsk-head ul:not(.nav-menu) > li {
-        display: inline-flex !important;
-        align-items: center !important;
-        height: 47px !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        border: none !important;
-    }
-
-    #nsk-head a:not([href="/"]):not(.site-title),
-    #nsk-head .color-theme-switcher,
-    #nsk-head span[class*="btn"],
-    #nsk-head div[class*="btn"]:not(.meta-button) {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        height: 34px !important;
-        min-width: 34px !important;
-        padding: 0 7px !important;
-        margin: 0 1px !important;
-        line-height: 1 !important;
-        border: none !important;
-        border-radius: 2px !important;
-        box-sizing: border-box !important;
-        vertical-align: middle !important;
-    }
-
-    #nsk-head svg {
-        width: 18px !important;
-        height: 18px !important;
-        margin: 0 !important;
-        display: block !important;
-        vertical-align: middle !important;
-    }
-
-    /* 主容器边距 */
+    /* 主容器安全边距 */
     .nsk-container,
     #nsk-frame,
     #nsk-body,
     #nsk-body-left {
         width: 100% !important;
         max-width: 100vw !important;
-        padding-left: 6px !important;
-        padding-right: 6px !important;
         box-sizing: border-box !important;
     }
 
-    /* 核心修复：移动端「新评论 | 新帖子」与右侧翻页器严格保持同一行，绝不折行！ */
+    #nsk-body,
+    #nsk-body-left {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+    }
+
+    /* 移动端「新评论 | 新帖子」与右侧翻页器严格同行，绝不折行 */
     .post-list-controler {
         display: flex !important;
         flex-direction: row !important;
@@ -1123,7 +999,6 @@ body.dark-layout #left-slide-panel {
         box-shadow: 1px 1px 0px var(--ns-ink-frame) !important;
     }
 
-    /* 列表卡片与正文紧凑适配 */
     .topic-carousel-wrapper {
         border-left-width: 6px !important;
         margin-bottom: 8px !important;
