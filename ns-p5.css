@@ -469,7 +469,7 @@ div:has(> img[src*="/avatar/"]) svg {
     box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
 }
 
-/* --- 7. 搜索弹窗 (.search-overlay) --- */
+/* --- 7. 搜索弹窗 (.search-overlay) 与 .tab-btn 激活态修复 --- */
 .search-overlay {
     background: rgba(10, 9, 12, 0.75) !important;
     backdrop-filter: blur(3px) !important;
@@ -484,25 +484,83 @@ div:has(> img[src*="/avatar/"]) svg {
     color: var(--text-color) !important;
 }
 
+/* 顶部切换栏容器（帖子 | 用户 | 谷歌） */
 .search-overlay .glass-tabs {
     background: transparent !important;
     border-bottom: 2px solid var(--tabs-border) !important;
+    padding-bottom: 6px !important;
+    gap: 8px !important;
 }
 
-.search-overlay .glass-tabs a,
-.search-overlay .glass-tabs div,
-.search-overlay .glass-tabs span {
-    color: var(--fade-color) !important;
+/* 默认未激活态 .tab-btn：次级底色 + 高对比正文色 */
+.search-overlay .tab-btn,
+.search-overlay .glass-tabs .tab-btn,
+.search-overlay .glass-tabs a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background: var(--bg-sub-color) !important;
+    color: var(--text-color) !important;
+    border: 1.5px solid var(--tabs-border) !important;
+    border-radius: 0 !important;
+    padding: 5px 14px !important;
     font-weight: 700 !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease !important;
 }
 
-.search-overlay .glass-tabs .active,
-.search-overlay .glass-tabs .selected,
-.search-overlay .glass-tabs [class*="active"] {
+.search-overlay .tab-btn span,
+.search-overlay .tab-btn svg,
+.search-overlay .glass-tabs .tab-btn span,
+.search-overlay .glass-tabs .tab-btn svg {
+    color: inherit !important;
+}
+
+.search-overlay .tab-btn:hover {
+    border-color: var(--main-color) !important;
     color: var(--main-color) !important;
-    border-bottom-color: var(--main-color) !important;
 }
 
+/* 激活态 .tab-btn.active：怪盗红底 + 强制纯白图标与文字 */
+.search-overlay .tab-btn.active,
+.search-overlay .tab-btn.selected,
+.search-overlay .glass-tabs .tab-btn.active,
+.search-overlay .glass-tabs .active,
+.search-overlay .glass-tabs .selected {
+    background: var(--main-color) !important;
+    background-color: var(--main-color) !important;
+    color: #ffffff !important;
+    border: 1.5px solid var(--ns-ink-frame) !important;
+    border-bottom: 2px solid var(--ns-tarot-gold) !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+    transform: skewX(-8deg) translateY(-1px) !important;
+}
+
+.search-overlay .tab-btn.active *,
+.search-overlay .tab-btn.selected *,
+.search-overlay .glass-tabs .active *,
+.search-overlay .glass-tabs .active span,
+.search-overlay .glass-tabs .active svg {
+    color: #ffffff !important;
+}
+
+/* 右上角关闭按钮保持透明底色，防止被误染成红块 */
+.search-overlay .close-btn,
+.search-overlay button[class*="close"] {
+    background: transparent !important;
+    color: var(--text-color) !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.search-overlay .close-btn:hover,
+.search-overlay button[class*="close"]:hover {
+    color: var(--main-color) !important;
+}
+
+/* 二级版块筛选栏（全部 | 日常 | 技术...） */
 .search-overlay .sub-nav a,
 .search-overlay .sub-nav span,
 .search-overlay .sub-nav button {
@@ -523,6 +581,12 @@ div:has(> img[src*="/avatar/"]) svg {
     border-color: var(--ns-ink-frame) !important;
 }
 
+.search-overlay .sub-nav .active *,
+.search-overlay .sub-nav [class*="active"] * {
+    color: #ffffff !important;
+}
+
+/* 搜索输入框与右侧提交按钮（通过 :where 零权重排除 .tab-btn、二级筛选与关闭按钮） */
 .search-overlay input {
     background: var(--ns-code-bg) !important;
     color: var(--text-color) !important;
@@ -530,7 +594,13 @@ div:has(> img[src*="/avatar/"]) svg {
     border-radius: 0 !important;
 }
 
-.search-overlay button,
+.search-overlay input:focus {
+    border-color: var(--main-color) !important;
+    box-shadow: 3px 3px 0px var(--main-color) !important;
+    outline: none !important;
+}
+
+.search-overlay button:not(:where(.tab-btn, [class*="close"], .sub-nav *)),
 .search-overlay .search-btn,
 .search-overlay [type="submit"] {
     background: var(--main-color) !important;
@@ -542,6 +612,12 @@ div:has(> img[src*="/avatar/"]) svg {
     box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
 }
 
+.search-overlay button:not(:where(.tab-btn, [class*="close"], .sub-nav *)) *,
+.search-overlay .search-btn * {
+    color: #ffffff !important;
+}
+
+/* 搜索历史记录胶囊与角标 */
 .search-overlay .search-history a,
 .search-overlay .search-history .history-item,
 .search-overlay .search-history > div > div,
