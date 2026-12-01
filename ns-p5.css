@@ -904,29 +904,180 @@ article blockquote,
     box-shadow: var(--ns-shadow-red) !important;
 }
 
-*:has(> a[href*="#extend"]),
-*:has(> li > a[href*="#extend"]),
-*:has(> a[href*="/setting#"]),
-*:has(> li > a[href*="/setting#"]) {
-    background: var(--bg-main-color) !important;
+/* ==========================================================================
+   NodeSeek × Persona 5 - 设置页侧边栏 (.selector-item-wrapper) 战术指令单优化
+   保留移动端原生抽屉折叠特性 | 双模式护眼适配 | 纯 ASCII 转义防乱码
+   ========================================================================== */
+
+/* 1. 兼容外层抽屉壳（若存在折叠按钮父容器，同步换肤但不干预定位与折叠宽度） */
+div:has(> .selector-item-wrapper) {
+    background: var(--bg-sub-color) !important;
     border-right: 3px solid var(--main-color) !important;
-    box-shadow: 4px 0 14px rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 5px 0 0 var(--ns-ink-frame) !important;
 }
 
-*:has(> a[href*="#extend"]) a,
-*:has(> li > a[href*="#extend"]) a,
-*:has(> a[href*="/setting#"]) a,
-*:has(> li > a[href*="/setting#"]) a {
-    color: var(--text-color) !important;
+/* 2. 指令单主容器 (.selector-item-wrapper)：硬边漫画分镜框 + 内边距呼吸感 */
+.selector-item-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    padding: 12px 12px 14px 12px !important;
+    box-sizing: border-box !important;
+    background-color: var(--bg-sub-color) !important;
+    background-image: radial-gradient(var(--ns-dot-tint) 1px, transparent 1px) !important;
+    background-size: 10px 10px !important;
+    border: 2px solid var(--tabs-border) !important;
+    border-right: 4px solid var(--main-color) !important;
+    box-shadow: 4px 4px 0px var(--ns-ink-frame) !important;
+}
+
+/* 顶部注入 P5 黑金塔罗档案头铭牌 */
+.selector-item-wrapper::before {
+    content: "\2605  SAFE ROOM // CONFIG";
+    display: block;
+    font-family: var(--ns-font-ui) !important;
+    font-weight: 700;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    background: var(--ns-tarot-bg);
+    color: var(--ns-tarot-gold);
+    padding: 4px 10px;
+    margin-bottom: 4px;
+    border: 1px solid var(--ns-tarot-gold);
+    border-left: 4px solid var(--main-color);
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame);
+    white-space: nowrap;
+}
+
+/* 3. 单个菜单项：告别贴边纯文本，重塑为斜切指令牌 */
+.selector-item-wrapper a,
+.selector-item-wrapper > div:not(:has(a)) {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 12px 8px 11px !important;
+    margin: 0 2px !important;
+    line-height: 1.3 !important;
+    font-family: var(--ns-font-body) !important;
     font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    color: var(--text-color) !important;
+    background: var(--bg-main-color) !important;
+    border: 1.5px solid var(--tabs-border) !important;
+    border-left: 4px solid var(--ns-ink-frame) !important;
+    border-radius: 0 !important;
+    text-decoration: none !important;
+    transform: skewX(-8deg);
+    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    transition: transform 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+                background-color 0.14s ease,
+                color 0.14s ease,
+                border-color 0.14s ease,
+                box-shadow 0.14s ease !important;
 }
 
-*:has(> a[href*="#extend"]) .active,
-*:has(> a[href*="#extend"]) [class*="active"],
-*:has(> li > a[href*="#extend"]) li.active a {
-    background: var(--main-color) !important;
+/* 菜单项左侧四角星印记 (✦) */
+.selector-item-wrapper a::before,
+.selector-item-wrapper > div:not(:has(a))::before {
+    content: "\2726";
+    color: var(--main-color);
+    font-size: 0.72rem;
+    margin-right: 7px;
+    flex-shrink: 0;
+    transition: transform 0.16s ease, color 0.14s ease;
+}
+
+/* 菜单项右侧战术微箭头 (▸) */
+.selector-item-wrapper a::after,
+.selector-item-wrapper > div:not(:has(a))::after {
+    content: "\25B8";
+    color: var(--fade-color);
+    font-size: 0.75rem;
+    margin-left: 8px;
+    opacity: 0.65;
+    transition: transform 0.15s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+/* 4. 桌面悬停交互：向右拔刀突进 + 红影点亮 */
+@media (hover: hover) {
+    .selector-item-wrapper a:hover,
+    .selector-item-wrapper > div:not(:has(a)):hover {
+        background: var(--ns-card-hover) !important;
+        color: var(--main-color) !important;
+        border-color: var(--main-color) !important;
+        border-left: 6px solid var(--main-color) !important;
+        transform: skewX(-8deg) translateX(5px) !important;
+        box-shadow: 3px 3px 0px var(--main-color) !important;
+    }
+
+    .selector-item-wrapper a:hover::before,
+    .selector-item-wrapper > div:not(:has(a)):hover::before {
+        transform: rotate(45deg) scale(1.15);
+    }
+
+    .selector-item-wrapper a:hover::after,
+    .selector-item-wrapper > div:not(:has(a)):hover::after {
+        color: var(--main-color);
+        opacity: 1;
+        transform: translateX(3px);
+    }
+}
+
+/* 5. 当前选中激活项：怪盗红底 + 右下角塔罗黑切角 + 金色左封边 */
+.selector-item-wrapper .selected,
+.selector-item-wrapper .active,
+.selector-item-wrapper .router-link-active,
+.selector-item-wrapper .router-link-exact-active,
+.selector-item-wrapper [class*="active"],
+.selector-item-wrapper [class*="select"] {
+    background: linear-gradient(135deg, var(--main-color) 86%, var(--ns-tarot-bg) 86%) !important;
+    background-color: var(--main-color) !important;
     color: #ffffff !important;
-    box-shadow: 2px 2px 0px var(--ns-ink-frame) !important;
+    border: 1.5px solid var(--ns-ink-frame) !important;
+    border-left: 5px solid var(--ns-tarot-gold) !important;
+    transform: skewX(-8deg) translateX(4px) !important;
+    box-shadow: 3px 3px 0px var(--ns-ink-frame) !important;
+}
+
+.selector-item-wrapper .selected *,
+.selector-item-wrapper .active *,
+.selector-item-wrapper [class*="active"] * {
+    color: #ffffff !important;
+}
+
+/* 激活项左侧自动切换为实心金色五角星 (★) */
+.selector-item-wrapper .selected::before,
+.selector-item-wrapper .active::before,
+.selector-item-wrapper .router-link-active::before,
+.selector-item-wrapper [class*="active"]::before,
+.selector-item-wrapper [class*="select"]::before {
+    content: "\2605";
+    color: var(--ns-tarot-gold) !important;
+    transform: rotate(-10deg) scale(1.1);
+}
+
+.selector-item-wrapper .selected::after,
+.selector-item-wrapper .active::after,
+.selector-item-wrapper [class*="active"]::after {
+    color: var(--ns-tarot-gold) !important;
+    opacity: 1;
+}
+
+/* 移动端紧凑字号微调，防止窄屏抽屉内文字换行 */
+@media screen and (max-width: 768px) {
+    .selector-item-wrapper {
+        padding: 10px 10px 12px 10px !important;
+        gap: 6px !important;
+    }
+
+    .selector-item-wrapper a,
+    .selector-item-wrapper > div:not(:has(a)) {
+        padding: 7px 10px !important;
+        font-size: 0.85rem !important;
+        white-space: nowrap !important;
+    }
 }
 
 footer {
